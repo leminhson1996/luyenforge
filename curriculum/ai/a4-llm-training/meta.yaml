@@ -1,0 +1,19 @@
+skill: a4-llm-training
+title: Modern LLM training
+minutes: 45
+explain_prompt: >
+  A product manager asks you to "train our own model" so that a support assistant answers in
+  the company's style. Explain the stages a chat model goes through (pretraining, supervised
+  fine-tuning, preference tuning), which of them you would actually do and why, what LoRA
+  saves you, and how you would show that the result is better than plain prompting.
+exercise:
+  id: a4-llm-training-ex
+  title: Tokeniser, fine-tuning loss, LoRA and DPO
+  entry_file: solution.py
+  starter: starter.py
+  tests: tests
+  timeout_seconds: 30
+  hints:
+    - "The four parts are independent, so start with the one you like best. Part 1 is ordinary list handling: merge_pair needs a while loop with an index that moves by 2 after a match, and everything else in the part calls it. In part 3, write the shape of each factor next to it: only one order fits."
+    - "train_bpe: collections.Counter(zip(ids, ids[1:])) counts the pairs, and min(counts, key=lambda p: (-counts[p], p)) picks the most frequent with the right tie rule. decode: build a table from id to bytes, starting with bytes([i]) for 0 to 255, then table[new] = table[left] + table[right]. sequence_logprob: np.take_along_axis(logp, targets[..., None], axis=-1)[..., 0] picks the right token. dpo_loss: -log(sigmoid(m)) is np.logaddexp(0, -m), and its slope in m is -sigmoid(-m)."
+    - "sequence_logprob: x = logits - max; logp = x - log(sum(exp(x))); pick the targets; return (picked * mask).sum(axis=-1). sft_loss: -sequence_logprob(...).sum() / mask.sum(). lora_grads: g = alpha / r * grad_out; dA = x.T @ (g @ B.T); dB = (x @ A).T @ g. lora_merge: W + alpha / r * (A @ B). dpo_loss: d_chosen = -beta * np.exp(-np.logaddexp(0, margin)) / n, and d_rejected = -d_chosen."

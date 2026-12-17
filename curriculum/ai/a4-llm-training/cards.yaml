@@ -1,0 +1,24 @@
+- id: a4l-1
+  front: How does byte pair encoding (BPE) build its vocabulary?
+  back: "Start from single bytes. Find the most frequent pair of neighbours, make it a new token, replace it everywhere, and repeat. Common words end up as one token, and rare ones stay in pieces."
+- id: a4l-2
+  front: What are the three main stages of training a chat model, and what does each add?
+  back: "Pretraining on huge amounts of text gives knowledge and language. Supervised fine-tuning on example conversations teaches it to answer. Preference tuning teaches it which of two answers people like better."
+- id: a4l-3
+  front: In supervised fine-tuning, what is the loss mask for?
+  back: "It counts only the tokens of the answer. Without it the model is also trained to produce the user's prompt, which is not its job."
+- id: a4l-4
+  front: What does LoRA train, and why is it so much cheaper?
+  back: "It freezes the big matrix W and learns a small correction A·B with a low rank r. For a 4096 × 4096 layer and r = 16 that is 131 thousand weights instead of 16.8 million, under 1%."
+- id: a4l-5
+  front: Why does LoRA start with B = 0?
+  back: "Then A·B is 0, so the model starts out behaving exactly like the original. A stays random, because if both were 0 neither would get a gradient."
+- id: a4l-6
+  front: What does DPO optimise, and why does it need a frozen reference copy?
+  back: "It raises the probability of the preferred answer relative to the rejected one, both measured against the reference. The reference keeps the model from drifting far away from what it already does well."
+- id: a4l-7
+  front: A model scores 80 out of 100 on your eval and another scores 83. Is the second one better?
+  back: "You can't tell. With 100 questions the 95% interval is about ±8 points. Use more questions, or compare both models on the same questions one by one."
+- id: a4l-8
+  front: You want a model to know your company's current documents. Fine-tune or retrieve?
+  back: "Retrieve. Put the relevant text in the prompt: it is easy to update and can be cited. Fine-tuning is better for teaching behaviour, such as format, style or a narrow task."

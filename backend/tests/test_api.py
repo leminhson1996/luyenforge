@@ -54,7 +54,7 @@ def test_skills_report_practice_kinds(client):
     assert skills["d1-market-sizing"]["practice_kind"] == "model"
     assert skills["d3-discovery"]["practice_kind"] == "scenario"
     # a skill with no lesson yet
-    assert skills["a4-llm-training"]["status"] in ("locked", "planned")
+    assert skills["a6-ai-systems"]["status"] in ("locked", "planned")
 
 
 # ---------------------------------------------------------------- security
