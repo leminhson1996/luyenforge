@@ -1,0 +1,8 @@
+skill: d3-discovery
+title: Discovery & sales calls
+minutes: 20
+explain_prompt: >
+  Explain why a first sales call should be diagnosis rather than pitching, what an implication
+  question does that a problem question does not, and what it means to leave a call unable to
+  name the economic buyer. Use the words SPIN and MEDDICC.
+scenario: d3-discovery-call

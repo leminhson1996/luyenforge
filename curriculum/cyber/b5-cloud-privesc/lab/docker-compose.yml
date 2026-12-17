@@ -1,0 +1,52 @@
+# A small "cloud": a web app with an SSRF bug, an instance metadata service that only the
+# web app can reach (at the real link-local address), and a storage API that trusts the
+# instance role's credentials. Nothing here can reach the internet.
+services:
+  web:
+    image: ${FORGE_LAB_IMAGE}
+    hostname: web
+    volumes:
+      - ./web:/app:ro
+    command: ["python", "/app/app.py"]
+    networks: [edge, meta]
+    mem_limit: 256m
+    pids_limit: 128
+  imds:
+    image: ${FORGE_LAB_IMAGE}
+    hostname: imds
+    environment:
+      - FORGE_FLAG=${FORGE_FLAG}
+    volumes:
+      - ./imds:/app:ro
+    command: ["python", "/app/app.py"]
+    networks:
+      meta:
+        ipv4_address: 169.254.169.254
+    mem_limit: 128m
+    pids_limit: 128
+  storage:
+    image: ${FORGE_LAB_IMAGE}
+    hostname: storage
+    environment:
+      - FORGE_FLAG=${FORGE_FLAG}
+    volumes:
+      - ./storage:/app:ro
+    command: ["python", "/app/app.py"]
+    networks: [edge]
+    mem_limit: 128m
+    pids_limit: 128
+  attacker:
+    image: ${FORGE_LAB_IMAGE}
+    hostname: attacker
+    command: ["sleep", "infinity"]
+    networks: [edge]
+    mem_limit: 256m
+    pids_limit: 256
+networks:
+  edge:
+    internal: true
+  meta:
+    internal: true
+    ipam:
+      config:
+        - subnet: 169.254.169.0/24

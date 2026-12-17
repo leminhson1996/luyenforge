@@ -1,0 +1,18 @@
+skill: a0-gradients
+title: Gradients you can trust
+minutes: 25
+explain_prompt: >
+  Explain to a backend engineer who has never done ML why the central difference is more
+  accurate than the forward difference, and why we still need backpropagation if numerical
+  gradients work. Use the words "Taylor expansion" and "cost per parameter".
+exercise:
+  id: a0-gradients-ex
+  title: Numerical gradients, MSE gradient & gradient descent
+  entry_file: solution.py
+  starter: starter.py
+  tests: tests
+  timeout_seconds: 30
+  hints:
+    - "Gradient: loop over every index of x. For each one, evaluate f at x+h·e_i and x−h·e_i, divide the difference by 2h."
+    - "Make a float64 copy first: xc = np.array(x, dtype=np.float64). Use np.ndindex(xc.shape) to visit every index of any shape, and restore xc[idx] after each nudge."
+    - "MSE: r = X @ w + b - y; loss = np.mean(r**2); dw = 2/n * X.T @ r; db = 2/n * r.sum(). Gradient descent: record the loss, then update w -= lr*dw, b -= lr*db."

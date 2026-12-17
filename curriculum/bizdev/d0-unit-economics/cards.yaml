@@ -1,0 +1,18 @@
+- id: d0u-1
+  front: Formula for gross-margin LTV of a subscription customer?
+  back: LTV = ARPU × gross margin ÷ monthly churn. Average lifetime is 1/churn months.
+- id: d0u-2
+  front: What LTV:CAC ratio and CAC payback are the usual "healthy" thresholds?
+  back: LTV:CAC of at least 3, and payback within 12 months. The ratio measures value and payback measures cash; you need both.
+- id: d0u-3
+  front: A startup has LTV:CAC of 5 but a 30-month payback. What is the risk?
+  back: Cash. Each customer takes 30 months to repay their acquisition cost, so faster growth burns more cash and the company can run out before the value arrives.
+- id: d0u-4
+  front: What is "blended CAC" and why is it misleading?
+  back: Total sales & marketing spend divided by all new customers, including organic ones. It hides the true (higher) cost of the paid channel you would have to scale.
+- id: d0u-5
+  front: Why do AI products often have worse unit economics than classic SaaS?
+  back: Inference costs are part of cost of goods sold, so gross margin can be 30–50% instead of ~80%. LTV and payback both scale directly with gross margin.
+- id: d0u-6
+  front: Halving monthly churn does what to LTV?
+  back: Doubles it. Churn is in the denominator, which is why retention is usually the cheapest growth lever.

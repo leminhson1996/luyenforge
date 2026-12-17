@@ -1,0 +1,3 @@
+- rotate svc password
+- remove the quick fix from the backup job before the audit (see handover)
+- ask security what "setuid" means

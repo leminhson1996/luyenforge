@@ -1,0 +1,19 @@
+skill: a2-autograd
+title: Build an autograd engine
+minutes: 25
+explain_prompt: >
+  Explain to a backend engineer how loss.backward() computes every gradient in one pass.
+  Cover why the graph is walked in reverse topological order, why gradients are added
+  with += rather than assigned, and why reverse mode beats forward mode for a network
+  with millions of parameters and one loss.
+exercise:
+  id: a2-autograd-ex
+  title: A scalar autograd engine and an MLP that learns XOR
+  entry_file: solution.py
+  starter: starter.py
+  tests: tests
+  timeout_seconds: 30
+  hints:
+    - "Get + and * working first, with backward(), and test them on a*b + a by hand. Each operation returns a new Value that remembers its inputs and a small function that pushes its grad to them. Most other operators can be written in terms of these: a - b is a + (-b), a / b is a * b**-1."
+    - "In every _backward use the chain rule: input.grad += local_derivative * out.grad, always with +=. Wrap plain numbers with Value(other) at the top of __add__ and __mul__, and make __radd__/__rmul__ delegate to them. For backward(), build a topological order with an explicit stack of (node, children_done) pairs and a visited set, set self.grad = 1.0, then call _backward on each node in reverse order."
+    - "mul: out = Value(self.data * other.data, (self, other)); in _backward: self.grad += other.data * out.grad; other.grad += self.data * out.grad. pow: self.grad += k * self.data**(k-1) * out.grad. tanh: self.grad += (1 - t*t) * out.grad. backward: stack = [(self, False)]; pop (v, done); if done: topo.append(v); elif v not in visited: add v to visited, push (v, True), then push (child, False) for each child in v._prev. Then self.grad = 1.0 and for v in reversed(topo): v._backward(). Neuron: act = b + sum of w_i * x_i, return act.tanh() if nonlin else act. MLP: sizes = [n_in] + layer_sizes; layer i has sizes[i+1] neurons of sizes[i] inputs, with nonlin=False on the last layer only; return out[0] if there is a single output."

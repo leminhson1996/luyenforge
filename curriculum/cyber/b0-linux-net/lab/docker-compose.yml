@@ -1,0 +1,16 @@
+# One Linux box on a network with no way out. You get a shell as an unprivileged user.
+services:
+  box:
+    image: ${FORGE_LAB_IMAGE}
+    hostname: web01
+    environment:
+      - FORGE_FLAG=${FORGE_FLAG}
+    volumes:
+      - ./box:/lab:ro
+    command: ["bash", "/lab/setup.sh"]
+    networks: [lab]
+    mem_limit: 256m
+    pids_limit: 256
+networks:
+  lab:
+    internal: true

@@ -1,0 +1,18 @@
+- id: a1c-1
+  front: What is the gradient of binary cross-entropy with respect to the logit z, and with respect to w?
+  back: "dL/dz = p − y (prediction minus label). So dw = (1/n)·Xᵀ(p − y) and db = mean(p − y), where p = sigmoid(Xw + b)."
+- id: a1c-2
+  front: Why does 1 / (1 + exp(−z)) fail for z = −1000, and what is the fix?
+  back: exp(1000) overflows float64 to inf. Only exponentiate negative numbers. Use 1/(1+e) for z ≥ 0 and e/(1+e) for z < 0, where e = exp(−|z|).
+- id: a1c-3
+  front: A fraud model is 99% accurate on data with 1% fraud. Why is that not good news?
+  back: Always predicting "not fraud" also scores 99%. Accuracy is dominated by the majority class. Look at precision (how many alerts are real) and recall (how many real cases are caught).
+- id: a1c-4
+  front: Define precision and recall in terms of TP, FP and FN.
+  back: "Precision = TP / (TP + FP): of everything flagged, the share that was real. Recall = TP / (TP + FN): of everything real, the share that was flagged."
+- id: a1c-5
+  front: What does L2 regularisation add to the loss and to the gradient, and why skip the bias?
+  back: It adds (λ/2)·‖w‖² to the loss and λ·w to dw, shrinking weights every step (weight decay). The bias only shifts the threshold, and penalising it stops the model matching the base rate.
+- id: a1c-6
+  front: Why must feature scaling statistics come from the training set only?
+  back: Using validation or test data to compute the mean and std leaks information about held-out data into training (data leakage), so the validation score is too optimistic. Fit on train, then apply the same numbers everywhere.

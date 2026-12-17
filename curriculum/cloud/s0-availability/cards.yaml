@@ -1,0 +1,15 @@
+- id: s0a-1
+  front: How many minutes of downtime per 30 days do 99.9% and 99.99% allow?
+  back: About 43 minutes and about 4.3 minutes. At 99.99%, recovery has to be automatic.
+- id: s0a-2
+  front: How do you combine availabilities in series and in parallel?
+  back: "Series (all required): multiply the availabilities. Parallel (any one is enough): 1 − (1 − A)ⁿ, so multiply the failure probabilities."
+- id: s0a-3
+  front: Why does real redundancy fall short of 1 − (1 − A)ⁿ?
+  back: The copies are not independent. A shared zone, region, deployment, config change or bug can take out all of them at once.
+- id: s0a-4
+  front: RTO versus RPO?
+  back: "RTO: how long the system may be down. RPO: how much recent data may be lost, measured in time."
+- id: s0a-5
+  front: Name the four standard disaster recovery strategies, from cheapest to most expensive.
+  back: Backup and restore, pilot light, warm standby, active-active. Pick the cheapest that meets both RTO and RPO.

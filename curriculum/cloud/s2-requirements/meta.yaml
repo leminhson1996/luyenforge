@@ -1,0 +1,7 @@
+skill: s2-requirements
+title: Run the architecture conversation
+minutes: 15
+explain_prompt: >
+  Explain why a solution architect should delay naming services in a first workshop, how you
+  turn "it must never go down" into numbers, and what an architecture decision record is for.
+scenario: s2-architecture-workshop

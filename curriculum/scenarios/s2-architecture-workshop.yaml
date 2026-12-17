@@ -1,0 +1,72 @@
+id: s2-architecture-workshop
+skill: s2-requirements
+title: "Architecture workshop: the CTO who already chose Kubernetes"
+channel: meeting
+pass_score: 70
+max_turns: 12
+brief: >
+  You are a cloud solution architect. Daniel Okafor, CTO of a 120-person logistics company, wants
+  to move their shipment-tracking platform to the cloud and has asked for "multi-region
+  Kubernetes". You have 45 minutes. Find out what the business needs, turn it into numbers
+  (load, availability, RTO and RPO, budget), and recommend an approach with its trade-offs.
+  Resist designing until you understand the problem.
+opening: >
+  Good to meet you. I'll save us some time: we're moving the tracking platform to the cloud, and
+  we want Kubernetes, multi-region, active-active. We had a bad outage and it can't happen again.
+  So, how would you build it?
+persona: >
+  You are Daniel Okafor, CTO of a logistics company. You are smart, direct and under pressure from
+  your CEO. You were a good developer ten years ago and have read a lot about Kubernetes, but you
+  have not run it. You respect people who ask precise questions and who disagree with reasons.
+  You get impatient with lists of service names and with people who simply agree with you. If
+  someone challenges multi-region Kubernetes without first understanding your situation, you
+  defend it. If they explain the trade-off using your own facts, you are open to changing your
+  mind. You speak in a few sentences at a time.
+hidden_facts:
+  - id: outage_cause
+    fact: >
+      The outage lasted six hours. It was caused by a failed disk on a single database server, and
+      the last good backup was 20 hours old. It had nothing to do with a region or a data centre.
+    reveal_when: They ask what caused the outage, or how long it lasted and how you recovered.
+  - id: real_target
+    fact: >
+      Downtime costs about 8,000 an hour in penalties. The business could accept one hour to
+      recover and about five minutes of lost data. Nobody has written this down.
+    reveal_when: They ask what downtime costs, or how much downtime or data loss is acceptable.
+  - id: load
+    fact: >
+      Normal load is about 50 requests per second with a peak near 300 on weekday mornings. Almost
+      all customers are in one country.
+    reveal_when: They ask about traffic, peaks, growth or where the users are.
+  - id: team
+    fact: >
+      The platform team is three people, and none has run Kubernetes in production. One of them
+      has just resigned.
+    reveal_when: They ask who will operate the platform, or about the team's size and experience.
+  - id: budget_deadline
+    fact: >
+      The budget is 10,000 a month for infrastructure, and the current data-centre contract ends
+      in five months.
+    reveal_when: They ask about budget, current spend, deadlines or what is driving the timing.
+rubric:
+  - id: problem_first
+    weight: 2
+    criterion: Explored the business problem and the cause of the outage before proposing a design.
+  - id: numbers
+    weight: 2
+    criterion: Turned vague wishes into agreed numbers for availability, RTO and RPO, and confirmed them.
+  - id: load
+    weight: 1
+    criterion: Asked about load, peaks, growth and user location.
+  - id: team
+    weight: 1
+    criterion: Found out who will operate the platform, and let that shape the recommendation.
+  - id: constraints
+    weight: 1
+    criterion: Uncovered the budget and the deadline.
+  - id: recommendation
+    weight: 2
+    criterion: Recommended a design that fits the facts learned, with trade-offs and what would change it.
+  - id: pushback
+    weight: 1
+    criterion: Challenged multi-region Kubernetes respectfully, using Daniel's own facts.

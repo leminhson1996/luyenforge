@@ -1,0 +1,18 @@
+skill: a0-warmup-vectors
+title: "Warm-up: vectors and matrices"
+minutes: 15
+explain_prompt: >
+  In your own words, as if to a colleague who has forgotten school maths: what is a dot
+  product, what does it tell you about two lists of numbers, and how is multiplying a matrix
+  by a vector just several dot products? Use a small example with real numbers.
+exercise:
+  id: a0-warmup-vectors-ex
+  title: Dot product, length, matrix × vector, shape check
+  entry_file: solution.py
+  starter: starter.py
+  tests: tests
+  timeout_seconds: 20
+  hints:
+    - "dot: walk both lists together with zip(a, b), multiply each pair, and add everything up."
+    - "length is the square root of dot(a, a). mat_vec is one dot product per row of M: the first output is dot(first row, x)."
+    - "dot: return sum(x * y for x, y in zip(a, b)). length: return math.sqrt(dot(a, a)). mat_vec: return [dot(row, x) for row in M]. matmul_shape: rows_a, cols_a = shape_a; rows_b, cols_b = shape_b; return (rows_a, cols_b) if cols_a == rows_b else None."

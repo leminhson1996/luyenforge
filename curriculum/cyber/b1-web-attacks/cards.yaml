@@ -1,0 +1,18 @@
+- id: b1w-1
+  front: What is the single root cause behind SQL injection, XSS, command injection and SSRF?
+  back: A boundary between data and code that the code fails to keep. Attacker-supplied data is parsed as code (SQL, HTML/JS, a shell command, a URL the server acts on).
+- id: b1w-2
+  front: Why does ' OR '1'='1' -- bypass a login query?
+  back: It closes the username string, adds an always-true condition, and comments out the rest of the statement including the password check. The input rewrote the query instead of filling a field.
+- id: b1w-3
+  front: What does a UNION-based SQL injection need to work?
+  back: The injected SELECT must return the same number of columns as the original, with compatible types. Attackers find the column count first (ORDER BY n, or UNION SELECT 1,2,...), then select real data, often from other tables.
+- id: b1w-4
+  front: Why is escaping quotes or filtering input not the real fix for SQL injection?
+  back: There are too many bypasses (alternate quotes, encodings, comment styles). The fix is parameterised queries, where SQL text and data travel separately so input is never parsed as SQL.
+- id: b1w-5
+  front: What makes a parameterised query (prepared statement) safe?
+  back: The placeholders (?, $1, :name) are not string formatting. The driver sends the query and the values separately; a value like ' OR '1'='1' is compared literally, never executed as SQL.
+- id: b1w-6
+  front: Besides parameterised queries, what defence in depth limits SQL injection damage?
+  back: Least privilege for the app's database account, not echoing raw database errors to users, input validation as a secondary layer, and a WAF. None replaces parameterisation; they contain what a missed bug can do.

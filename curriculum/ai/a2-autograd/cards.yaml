@@ -1,0 +1,18 @@
+- id: a2a-1
+  front: Why does deep learning use reverse-mode autodiff rather than forward mode?
+  back: Reverse mode gives the gradient of one output with respect to every input in a single backward pass. A network has millions of parameters and one loss, so forward mode would need one pass per parameter.
+- id: a2a-2
+  front: In a _backward function, why must gradients be added with += instead of assigned with =?
+  back: "A value used in several places gets one contribution per use, and the chain rule sums them. With = the last write wins. Test case: b = a + a must give a.grad = 2."
+- id: a2a-3
+  front: Why must backward() visit nodes in reverse topological order?
+  back: A node's grad is complete only after every node that consumes it has pushed its contribution. Reverse topological order guarantees all consumers are processed first. Plain DFS or BFS order breaks on diamond-shaped graphs.
+- id: a2a-4
+  front: What are the four steps of every training loop, and what goes wrong if you skip the first?
+  back: Zero the gradients, forward pass, backward pass, update the parameters. Without zeroing, grads accumulate across steps, so each update uses the sum of all past gradients.
+- id: a2a-5
+  front: How do you test that an autograd operation is correct?
+  back: "Gradient checking: compare .grad with the central difference (f(x+h) − f(x−h)) / 2h for each input, with h around 1e-6. They should agree to about 6 significant digits."
+- id: a2a-6
+  front: Why does 2 * a need __rmul__ on your Value class, and which reflected operators are not symmetric?
+  back: Python first tries int.__mul__(2, a), which fails, then falls back to a.__rmul__(2). Addition and multiplication commute, but __rsub__ and __rtruediv__ do not. 2 − a is (−a) + 2 and 2 / a is 2 · a⁻¹.

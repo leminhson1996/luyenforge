@@ -1,0 +1,18 @@
+skill: a0-linear-algebra
+title: Linear algebra you can run
+minutes: 35
+explain_prompt: >
+  Explain to a backend engineer who has never done ML why a matrix with a million entries
+  can often be replaced by two much smaller ones, and how that idea shows up in both PCA
+  and LoRA. Use the words "rank", "singular values" and "low-rank update".
+exercise:
+  id: a0-linear-algebra-ex
+  title: Projection, Gram-Schmidt, power iteration, low-rank approximation & PCA
+  entry_file: solution.py
+  starter: starter.py
+  tests: tests
+  timeout_seconds: 30
+  hints:
+    - "Everything here is built from one operation: the dot product. Projection divides by u·u (not by the length of u), and Gram-Schmidt is projection applied repeatedly."
+    - "Gram-Schmidt: for each column, subtract its projection onto every q you have kept so far; keep what is left only if its norm is above tol. Power iteration: multiply by A and renormalise every step, then read the eigenvalue from the Rayleigh quotient v·(A v), which keeps the sign. PCA: subtract the column means before anything else."
+    - "project: (v @ u) / (u @ u) * u, zeros if u @ u == 0. gram_schmidt: r = A[:, j].copy(); for q in qs: r -= (r @ q) * q; if norm(r) > tol: qs.append(r / norm(r)); return np.stack(qs, axis=1). power_iteration: v = w / norm(w) with w = A @ v, in a loop; return float(v @ A @ v), v. low_rank_approx: U, s, Vt = np.linalg.svd(A, full_matrices=False); return (U[:, :k] * s[:k]) @ Vt[:k]. pca: Xc = X - X.mean(axis=0); Vt from svd(Xc); components = Vt[:k]; Z = Xc @ components.T."

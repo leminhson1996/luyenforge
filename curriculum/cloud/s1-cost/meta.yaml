@@ -1,0 +1,40 @@
+skill: s1-cost
+title: Model the bill before you build
+minutes: 15
+explain_prompt: >
+  Your bill shows that NAT data processing costs more than compute. Explain to a finance
+  partner what that means, how you would find the cause, and which fix you would try first.
+  Then explain when a one-year commitment would be a mistake.
+model:
+  id: s1-cost-model
+  title: Monthly cost of a web service
+  intro: >
+    A service runs on always-on instances in private subnets. Some usage is covered by a
+    commitment (Savings Plan or reserved). Prices are examples for practice, not a quote.
+    Write one formula per cell.
+  inputs:
+    - {name: instances, label: Instances (always on), value: 20, unit: ""}
+    - {name: hourly_price, label: On-demand price per hour, value: 0.10, unit: $}
+    - {name: hours, label: Hours per month, value: 730, unit: h}
+    - {name: commit_share, label: "Committed share of compute (0 to 1)", value: 0.7, unit: ""}
+    - {name: commit_discount, label: "Commitment discount (0 to 1)", value: 0.3, unit: ""}
+    - {name: nat_gb, label: Data through NAT per month, value: 30000, unit: GB}
+    - {name: nat_price, label: NAT processing price per GB, value: 0.045, unit: $}
+    - {name: s3_share, label: "S3 share of NAT traffic (0 to 1)", value: 0.6, unit: ""}
+    - {name: requests_m, label: Requests per month, value: 200, unit: millions}
+    - {name: serverless_per_m, label: Serverless price per million requests, value: 5, unit: $}
+  cells:
+    - {name: compute_on_demand, label: Compute with no commitment, unit: $, solution: "instances * hourly_price * hours"}
+    - {name: compute_blended, label: Compute with the commitment, unit: $, solution: "compute_on_demand * (1 - commit_share * commit_discount)"}
+    - {name: nat_cost, label: NAT data processing, unit: $, solution: "nat_gb * nat_price"}
+    - {name: total, label: Total (blended compute + NAT), unit: $, solution: "compute_blended + nat_cost"}
+    - {name: cost_per_million, label: Cost per million requests, unit: $, solution: "total / requests_m"}
+    - {name: endpoint_saving, label: Saved by sending S3 traffic through a free gateway endpoint, unit: $, solution: "nat_cost * s3_share"}
+    - {name: breakeven_m, label: Requests at which serverless costs the same as blended compute, unit: millions, solution: "compute_blended / serverless_per_m"}
+  cases:
+    - {instances: 6, hourly_price: 0.4, commit_share: 0.5, commit_discount: 0.4, nat_gb: 8000, s3_share: 0.25, requests_m: 35}
+    - {instances: 50, hours: 700, commit_share: 0, nat_price: 0.06, requests_m: 900, serverless_per_m: 3.2}
+  hints:
+    - "Work from top to bottom: each cell can use the names of the cells above it. Only the committed share of compute gets the discount."
+    - "If 70% of usage gets 30% off, the whole compute bill falls by 0.7 × 0.3 = 21%. At break-even, requests × serverless price equals the blended compute cost."
+    - "compute_on_demand = instances*hourly_price*hours; compute_blended = compute_on_demand*(1 - commit_share*commit_discount); nat_cost = nat_gb*nat_price; total = compute_blended + nat_cost; cost_per_million = total/requests_m; endpoint_saving = nat_cost*s3_share; breakeven_m = compute_blended/serverless_per_m"

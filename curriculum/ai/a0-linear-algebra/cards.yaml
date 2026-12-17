@@ -1,0 +1,18 @@
+- id: a0l-1
+  front: Formula for the projection of v onto u, and what is true of the remainder?
+  back: "proj = (v·u / u·u)·u. The denominator is the squared length of u. The remainder v − proj is orthogonal to u."
+- id: a0l-2
+  front: What is the rank of a matrix, and how does Gram-Schmidt reveal it?
+  back: The number of independent directions among its columns (the dimension of the column space). Gram-Schmidt subtracts from each column its projections onto the basis so far. A column that leaves a zero residual adds nothing, so the number of vectors kept is the rank.
+- id: a0l-3
+  front: How does power iteration work, and what sets its convergence speed?
+  back: "Repeat v ← Av / ‖Av‖. The component along the eigenvector with the largest |λ| grows fastest and takes over. The error shrinks by |λ₂/λ₁| per step. Read the eigenvalue from the Rayleigh quotient vᵀAv, which keeps the sign."
+- id: a0l-4
+  front: What does the Eckart-Young theorem say about truncating the SVD?
+  back: Keeping the top k singular values and vectors gives the best rank-k approximation of A. The Frobenius error is the square root of the sum of the squared singular values you discarded.
+- id: a0l-5
+  front: How do you compute PCA with the SVD, and what is the classic mistake?
+  back: Subtract the column means from X, take the SVD, and use the top k rows of Vᵀ as the components. Project with Z = Xc·Vₖ. The classic mistake is forgetting to centre, which makes the first component point at the mean.
+- id: a0l-6
+  front: Why is LoRA cheap, in linear algebra terms?
+  back: "It freezes W (m×n) and learns a low-rank update BA with B (m×r) and A (r×n), so it trains r·(m+n) numbers instead of m·n. The bet is that the change needed for fine-tuning has low rank."

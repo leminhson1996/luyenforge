@@ -1,0 +1,18 @@
+- id: b0l-1
+  front: Why is binding a service to 127.0.0.1 not an access control?
+  back: It keeps the service off the network, but anyone who already has a shell on the host reaches it over loopback. The real control is authentication and least privilege on the service itself.
+- id: b0l-2
+  front: What does the setuid bit do, and how do you see it?
+  back: "A setuid file runs with its owner's privileges, not the caller's. In ls -l it shows as an s in the owner's execute position: -rwsr-xr-x."
+- id: b0l-3
+  front: Why is a setuid-root copy of a general-purpose tool (find, vim, cp) dangerous?
+  back: Those tools can run other commands or read/write arbitrary files. Done as root, that is privilege escalation. GTFOBins catalogues which binaries become an escape when setuid or sudo-allowed.
+- id: b0l-4
+  front: One command to find every setuid binary on a Linux host?
+  back: "find / -perm -4000 -type f 2>/dev/null"
+- id: b0l-5
+  front: What should you reach for first after landing an unprivileged shell?
+  back: Enumeration, not exploits. Listening services (ss -tlnp), running processes, sudo -l, readable config and history, cron jobs, and the setuid set. Most escalation is reading, not breaking.
+- id: b0l-6
+  front: A backup job fails on permission errors. Why is "chmod u+s the search tool" the wrong fix?
+  back: It makes a general-purpose tool run as its owner for every user, which is privilege escalation. Use a dedicated service account or Linux capabilities scoped to the job instead.

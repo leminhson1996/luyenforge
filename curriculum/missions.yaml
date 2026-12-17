@@ -1,0 +1,87 @@
+# Real-world missions: weekly tasks done outside the app. One surfaces each week once you
+# have practised the skills it needs. You log the outcome and a short reflection; a simulator
+# can only take you so far, and these are where the business skills actually form.
+missions:
+  - id: m-discovery-interview
+    track: bizdev
+    title: Run one real customer-discovery interview
+    requires: [d3-discovery]
+    task: >
+      Find one person who has the problem your idea addresses and talk to them for 20 minutes.
+      Ask about how they handle it today and what they tried before (The Mom Test), not about
+      your idea. Do not pitch. Afterwards, write what surprised you and whether the problem is
+      as real as you assumed.
+    why: Real people break assumptions a simulator cannot. One honest conversation beats a week of guessing.
+  - id: m-cold-outreach
+    track: bizdev
+    title: Send five real outreach messages
+    requires: [d2-outreach]
+    task: >
+      Write and send five genuine, personalised outreach messages (email or LinkedIn) to people
+      who fit your ideal customer profile. One sentence of relevant context each, one clear ask.
+      Log how many replied and what the best-performing message had in common.
+    why: Reply rate is the only honest test of a value proposition. Track it over weeks to see it improve.
+  - id: m-teardown
+    track: bizdev
+    title: Tear down a company's business model
+    requires: [d0-unit-economics]
+    task: >
+      Pick a company (ideally one in a space you care about) and write a one-page teardown: how
+      it makes money, its likely unit economics, who the customer is, and the one number you
+      think the whole business depends on. Use their public numbers where you can.
+    why: Reading real businesses builds the instinct that makes your own models credible.
+  - id: m-size-a-market
+    track: bizdev
+    title: Size a market you actually care about
+    requires: [d1-market-sizing]
+    task: >
+      Build a bottom-up market size for a product idea of your own, from a defensible customer
+      count and price. Then do it top-down. Where they diverge, name the assumption at fault and
+      say how you would check it this week.
+    why: Doing it on something you care about turns the method into a habit you will reuse.
+  - id: m-architecture-review
+    track: cloud
+    title: Review the architecture of a system you know
+    requires: [s0-availability]
+    task: >
+      Take a system you have worked on (strip any company specifics). List what every request
+      depends on, estimate the overall availability, and write down the RTO and RPO it would
+      really achieve today. Then write a one-page decision record for the single change that
+      would improve it most, including its monthly cost.
+    why: Architects are judged on clear decisions about real systems, and you already know some from the inside.
+  - id: m-threat-model
+    track: cyber
+    title: Threat-model a system you built
+    requires: [b5-iam-eval]
+    task: >
+      Take a system you have built (strip any company specifics). Draw the trust boundaries and
+      list, for each, how an attacker would cross it and what they would reach. Pick the single
+      most likely path in and write the one change that would close it.
+    why: Your own systems are the most instructive targets, and you understand them from the inside.
+  - id: m-find-a-finding
+    track: cyber
+    title: Find one real misconfiguration
+    requires: [b5-cloud-privesc]
+    task: >
+      In a cloud account or repo you are authorised to review, find one real security issue: an
+      over-broad IAM policy, a setuid surprise, IMDSv1 still enabled, a secret in git history.
+      Write it up as a finding: what, impact, fix. Only touch systems you own or have permission
+      to test.
+    why: Finding one real issue in the wild is worth more than ten lab flags.
+  - id: m-reproduce-result
+    track: ai
+    title: Reproduce one result from scratch
+    requires: [a2-autograd]
+    task: >
+      Pick a small, well-known result (a tiny model on a toy dataset, a figure from a paper or a
+      course) and reproduce it with your own code. Log what did not match the first time and why.
+    why: Reproducing something end to end is how foundations stop being theory.
+  - id: m-explain-to-someone
+    track: ai
+    title: Teach one concept to another person
+    requires: [a1-classical-ml]
+    task: >
+      Explain one thing you learned this month (gradients, logistic regression, an attack, unit
+      economics) to a real person, out loud or in writing, until they get it. Log which question
+      from them exposed a gap in your own understanding.
+    why: Teaching is the hardest test of understanding, and it finds the gaps nothing else does.

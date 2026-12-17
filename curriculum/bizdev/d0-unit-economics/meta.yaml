@@ -1,0 +1,17 @@
+skill: d0-unit-economics
+title: Unit economics
+minutes: 20
+explain_prompt: >
+  A founder tells you "our LTV:CAC is 5, we're ready to scale". Write the three questions you
+  would ask before believing it, and explain what answer to each one would change your mind.
+exercise:
+  id: d0-unit-economics-ex
+  title: Build a unit-economics model
+  entry_file: solution.py
+  starter: starter.py
+  tests: tests
+  timeout_seconds: 20
+  hints:
+    - "Validation first: raise ValueError for non-positive customer counts, a gross margin outside 0–1, and churn outside (0, 1]. The tests pass 80 instead of 0.8 on purpose."
+    - "Monthly margin per customer = arpu_monthly * gross_margin. LTV divides it by churn, payback divides CAC by it. Reuse your own functions inside evaluate()."
+    - "cohort_revenue: [customers * arpu_monthly * (1 - monthly_churn) ** k for k in range(months)]. Verdict: check 'unprofitable' (ratio < 1) and 'healthy' (ratio >= 3 and payback <= 12) first, then fall back to 'watch'."

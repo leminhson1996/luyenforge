@@ -1,0 +1,18 @@
+- id: a0ws-1
+  front: What does a derivative tell you, in plain words?
+  back: How much the output changes for a small change in the input, at one particular point. It is the slope there.
+- id: a0ws-2
+  front: What is the derivative of x², and what is its value at x = 3?
+  back: "2x, so 6 at x = 3. Near 3, the output changes about 6 times as much as the input."
+- id: a0ws-3
+  front: "Chain rule: u changes 3 times as fast as x, and y changes 2 times as fast as u. How fast does y change with x?"
+  back: "3 × 2 = 6 times. Along a chain, multiply the slopes."
+- id: a0ws-4
+  front: What is a gradient?
+  back: A list of slopes, one per input. You get each one by nudging that input and keeping the others still.
+- id: a0ws-5
+  front: Write one step of gradient descent. Why the minus sign?
+  back: "new x = x − learning rate × slope. The slope points uphill, so subtracting it moves you downhill."
+- id: a0ws-6
+  front: What happens if the learning rate is too small or too large?
+  back: "Too small: progress is very slow. Too large: you jump over the bottom and may end up further away each step."

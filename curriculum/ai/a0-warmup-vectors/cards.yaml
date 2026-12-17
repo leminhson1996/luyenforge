@@ -1,0 +1,15 @@
+- id: a0wv-1
+  front: How do you compute a dot product? Try [2, 3] · [4, 5].
+  back: "Multiply matching items and add them up: 2×4 + 3×5 = 23. The result is one number."
+- id: a0wv-2
+  front: What does it mean when the dot product of two vectors is positive, zero or negative?
+  back: "Positive: they point in roughly the same direction. Zero: they are at right angles (orthogonal). Negative: they point in roughly opposite directions."
+- id: a0wv-3
+  front: How do you find the length of [3, 4], and what is a unit vector?
+  back: "√(3² + 4²) = 5. A unit vector has length 1. You get one by dividing a vector by its length: [0.6, 0.8]."
+- id: a0wv-4
+  front: How do you multiply a matrix by a vector?
+  back: Take the dot product of each row with the vector. A matrix with 2 rows gives 2 numbers.
+- id: a0wv-5
+  front: "Can you multiply shapes (2, 3) × (3, 4)? What about (2, 3) × (2, 3)?"
+  back: "The inner numbers must match. (2, 3) × (3, 4) works and gives (2, 4). (2, 3) × (2, 3) fails, because 3 does not match 2."

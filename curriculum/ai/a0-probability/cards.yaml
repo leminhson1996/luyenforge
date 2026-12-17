@@ -1,0 +1,18 @@
+- id: a0p-1
+  front: A detector has 99% sensitivity and a 1% false positive rate. 1 event in 1000 is malicious. What is P(malicious | alert), and why?
+  back: "About 9%. Bayes: 0.99·0.001 / (0.99·0.001 + 0.01·0.999). With a low base rate, false positives from the huge benign population outnumber true positives."
+- id: a0p-2
+  front: What are the maximum likelihood estimates for a Gaussian, and how do they differ from the usual sample statistics?
+  back: "μ = mean(x), σ² = mean((x − μ)²). The MLE variance divides by n, while the unbiased sample variance divides by n − 1."
+- id: a0p-3
+  front: How do you compute log(Σ exp(z)) without overflow?
+  back: "Factor out the maximum: m + log(Σ exp(z − m)) with m = max(z). Every exponent is ≤ 0 and the largest term is exactly 1, so nothing overflows and the sum cannot underflow to 0."
+- id: a0p-4
+  front: Why is minimising cross-entropy the same as maximum likelihood?
+  back: Cross-entropy with one-hot labels is the mean of −log p(correct class), which is the negative log-likelihood of the data under the model. Minimising it maximises the likelihood.
+- id: a0p-5
+  front: Gradient of the mean softmax cross-entropy loss with respect to the logits?
+  back: "(softmax(z) − one_hot(y)) / n. Same shape as the logits, and each row sums to zero."
+- id: a0p-6
+  front: Define KL(p ‖ q) and name its three key properties.
+  back: "Σ p·log(p/q). It is ≥ 0 and zero only when p = q. It is not symmetric. It is infinite if q = 0 somewhere p > 0, while terms with p = 0 contribute 0."

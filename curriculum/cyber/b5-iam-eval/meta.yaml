@@ -1,0 +1,18 @@
+skill: b5-iam-eval
+title: Think like the IAM policy engine
+minutes: 20
+explain_prompt: >
+  A teammate says "this role is safe, it only has iam:PassRole and some Lambda permissions,
+  no admin access". Explain why that is wrong, how an attacker would use it step by step,
+  and what you would change in the policy to keep the feature but close the path.
+exercise:
+  id: b5-iam-eval-ex
+  title: Policy evaluator & privilege-escalation scanner
+  entry_file: solution.py
+  starter: starter.py
+  tests: tests
+  timeout_seconds: 20
+  hints:
+    - "Write one helper, wildcard_match(pattern, text), and build both matchers on it. Normalise first: a string becomes a one-item list, and a single Statement dict becomes a one-item list."
+    - "Safe wildcard matching: translate the pattern to a regex with re.escape on every character except * (→ '.*') and ? (→ '.'), then use re.fullmatch. Lowercase both sides for actions only."
+    - "is_allowed: loop over every statement of every policy and track two booleans, saw_deny and saw_allow. Decide only after the loop: deny first, then allow, else implicit. find_privesc_paths: a set comprehension over PRIVESC_PATHS using all(is_allowed(...) == 'Allow' for each pair)."

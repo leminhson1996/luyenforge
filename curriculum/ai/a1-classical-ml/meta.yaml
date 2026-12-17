@@ -1,0 +1,18 @@
+skill: a1-classical-ml
+title: Classical ML from scratch
+minutes: 25
+explain_prompt: >
+  Explain to a backend engineer why a fraud detector that is 99% accurate can be useless,
+  and what you would measure instead. Then explain why the scaler must be fitted on the
+  training set only. Use the words "precision", "recall" and "data leakage".
+exercise:
+  id: a1-classical-ml-ex
+  title: Logistic regression, L2, scaling & precision/recall
+  entry_file: solution.py
+  starter: starter.py
+  tests: tests
+  timeout_seconds: 30
+  hints:
+    - "Start with sigmoid: np.exp overflows only when its argument is large and positive, so never give it one. Everything else builds on p = sigmoid(X @ w + b), and the gradient with respect to the logit is just p - y."
+    - "Sigmoid: compute e = np.exp(-np.abs(z)), then pick 1/(1+e) where z >= 0 and e/(1+e) elsewhere. Loss: clip p into [1e-12, 1 - 1e-12] before taking logs, or use np.logaddexp(0, z) - y*z. L2 adds (l2/2)·sum(w²) to the loss and l2·w to dw, and leaves db alone. Standardize: take mean and std along axis=0 of X_train only."
+    - "bce: p = sigmoid(X @ w + b); loss = mean(np.logaddexp(0, z) - y*z) + 0.5*l2*(w @ w); dw = X.T @ (p - y) / n + l2*w; db = mean(p - y). fit: start from zeros, each step record the loss then w -= lr*dw, b -= lr*db. standardize: mu = X_train.mean(0); sd = X_train.std(0); sd[sd == 0] = 1; return (X_train - mu)/sd, (X_other - mu)/sd. precision_recall: tp = sum((y_true == 1) & (y_pred == 1)), fp and fn likewise; return tp/(tp+fp) if tp+fp > 0 else 0.0, and the same for recall with fn."

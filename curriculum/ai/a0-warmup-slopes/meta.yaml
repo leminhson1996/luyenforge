@@ -1,0 +1,18 @@
+skill: a0-warmup-slopes
+title: "Warm-up: slopes and derivatives"
+minutes: 15
+explain_prompt: >
+  In your own words, as if to a colleague who has forgotten school maths: what does a
+  derivative tell you, and how can a computer use it to find the lowest point of a function
+  step by step? Explain why we subtract the slope rather than add it.
+exercise:
+  id: a0-warmup-slopes-ex
+  title: Measure a slope, then walk downhill
+  entry_file: solution.py
+  starter: starter.py
+  tests: tests
+  timeout_seconds: 20
+  hints:
+    - "A slope is the change in output divided by the change in input. Going from x - h to x + h, the input changes by 2h."
+    - "step_downhill moves against the slope: new x = x - lr * slope. minimise repeats two lines: measure the slope at the current x, then take a step."
+    - "slope: return (f(x + h) - f(x - h)) / (2 * h). step_downhill: return x - lr * slope_at_x. minimise: x = start; for _ in range(steps): x = step_downhill(x, slope(f, x), lr); return x."

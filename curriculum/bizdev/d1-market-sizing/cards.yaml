@@ -1,0 +1,18 @@
+- id: d1m-1
+  front: What do TAM, SAM and SOM mean?
+  back: TAM (total addressable market) is everyone with the problem. SAM (serviceable addressable) is the slice your product and reach can serve. SOM (serviceable obtainable) is the share you can realistically win in a few years.
+- id: d1m-2
+  front: Why is pitching TAM as if it were revenue a mistake?
+  back: TAM is the ceiling of the whole room, not money you will capture. Your plan has to hit SOM, which accounts for your segment, competition and capacity.
+- id: d1m-3
+  front: Top-down vs bottom-up market sizing?
+  back: Top-down narrows a big published figure by percentages (fast, hides assumptions). Bottom-up multiplies a defensible customer count by annual price (more work, more credible). Do both and investigate where they diverge.
+- id: d1m-4
+  front: The bottom-up market-size formula?
+  back: market = (number of target customers) × (annual price per customer). Each input is a number you can go and verify.
+- id: d1m-5
+  front: What is the real output of a market model, beyond the final number?
+  back: Knowing which one or two assumptions the result hangs on (sensitivity analysis), so you go validate those with real customer conversations instead of refining the spreadsheet.
+- id: d1m-6
+  front: Top-down and bottom-up estimates differ by 10x. What does that tell you?
+  back: One of your assumptions is wrong. Finding which input causes the gap is the main value of doing both methods.

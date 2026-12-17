@@ -1,0 +1,12 @@
+- id: s2r-1
+  front: A customer says "it can never go down". What do you ask?
+  back: What an hour of downtime costs, or what the last outage cost. Then agree on an availability target, an RTO and an RPO, and read them back.
+- id: s2r-2
+  front: Which requirement is most often skipped in architecture workshops?
+  back: The team. Who will operate it, at 3 a.m., and with what skills. It decides between managed and self-run services.
+- id: s2r-3
+  front: How should you present architecture options?
+  back: Two or three options with cost and trade-offs, a clear recommendation, and what would change your mind.
+- id: s2r-4
+  front: What goes into an architecture decision record?
+  back: Context, the decision, the options rejected and why, and the consequences. One page.

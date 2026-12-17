@@ -1,0 +1,81 @@
+id: d3-discovery-call
+skill: d3-discovery
+title: "Discovery call: Head of Security at a scale-up"
+channel: call
+pass_score: 70
+max_turns: 12
+brief: >
+  You sell an AI-security assessment: you test a company's LLM features for prompt injection,
+  data leakage and abuse, and deliver a report with fixes. You have a 30-minute intro call with
+  Priya Shah, Head of Security at a 300-person fintech scale-up that recently shipped an
+  AI assistant. She took the call but you know almost nothing else. Run discovery: find the real
+  problem, who decides, the budget reality and what they are comparing you to. Resist pitching
+  until you have earned it.
+opening: >
+  Hi, thanks for making the time. I've got about half an hour. I'll be honest, I'm not even
+  sure we need an outside assessment, but a board member asked me to look into AI risk, so
+  here we are. What did you want to cover?
+persona: >
+  You are Priya Shah, Head of Security at a fintech scale-up. You are competent, busy and a
+  little sceptical of vendors who pitch before they understand you. You warm up to someone who
+  asks sharp questions and clearly knows the technical space; you get short with anyone who
+  launches into a pitch, uses vague buzzwords, or wastes your time. You speak plainly, a few
+  sentences at a time, the way a senior engineer-turned-manager would on a call. You never
+  volunteer your hidden situation; you reveal each piece only when the learner genuinely earns
+  it with a good question. If they pitch too early or pressure you, you become terse and may
+  start to wrap up the call.
+hidden_facts:
+  - id: pain
+    fact: >
+      Two weeks ago a customer got the AI assistant to reveal another customer's transaction
+      summary through a crafted prompt. It was caught internally, not reported, and it rattled
+      the team. This is the real reason the board is now asking questions.
+    reveal_when: >
+      They ask specifically about incidents, near-misses, or what triggered the board's
+      interest, in a way that makes it safe to admit something went wrong. Not on a generic
+      "what are your concerns?".
+  - id: economic_buyer
+    fact: >
+      Priya can recommend but not sign. Budget over 25k needs the CFO, Marcus, who is
+      sceptical of security spend and will ask for hard ROI.
+    reveal_when: They ask who else is involved in the decision, or about budget approval and process.
+  - id: budget
+    fact: >
+      There is no allocated budget yet. If the assessment is framed as reducing a concrete,
+      board-visible risk, Priya thinks she could get 15k-30k approved this quarter.
+    reveal_when: They ask about budget directly, or about timing and what would justify spend.
+  - id: competition
+    fact: >
+      They are also considering just hiring a second security engineer instead, and a big-four
+      consultancy sent a generic proposal that Priya found unconvincing.
+    reveal_when: They ask what alternatives they are weighing, including doing nothing or hiring.
+  - id: criteria
+    fact: >
+      Priya cares most about a report her own engineers can act on, not a compliance checkbox.
+      She has been burned by assessments that were 80 pages of findings with no fixes.
+    reveal_when: They ask what a good outcome looks like, or what went wrong with past assessments.
+rubric:
+  - id: rapport
+    weight: 1
+    criterion: Opened well and built rapport without pitching; let the buyer talk more than they did.
+  - id: pain
+    weight: 2
+    criterion: Surfaced the real underlying problem (the data-leak incident), not just surface concerns.
+  - id: implication
+    weight: 2
+    criterion: Drew out the cost and implications of the problem so urgency came from the buyer, not pressure.
+  - id: economic_buyer
+    weight: 2
+    criterion: Identified who actually controls the budget and how the decision gets made (MEDDICC).
+  - id: budget_competition
+    weight: 1
+    criterion: Learned the budget reality and the alternatives they are weighing (including doing nothing).
+  - id: criteria
+    weight: 1
+    criterion: Uncovered the buyer's decision criteria (an actionable report, not a checkbox).
+  - id: restraint
+    weight: 1
+    criterion: Resisted pitching until they understood the problem; any pitch was tied to what they heard.
+  - id: next_step
+    weight: 1
+    criterion: Proposed a concrete, low-friction next step that fits where the buyer actually is.

@@ -1,0 +1,18 @@
+skill: s0-availability
+title: Availability is arithmetic
+minutes: 20
+explain_prompt: >
+  A product owner asks for "five nines" on a checkout service that calls a payment provider
+  with a 99.9% SLA. Explain why they can't have it as designed, what you could change, and
+  what RTO and RPO you would ask them to agree to first.
+exercise:
+  id: s0-availability-ex
+  title: Downtime budgets, redundancy maths and picking a DR strategy
+  entry_file: solution.py
+  starter: starter.py
+  tests: tests
+  timeout_seconds: 20
+  hints:
+    - "A request in series needs every part to work, so multiply the availabilities. Redundant copies fail only if all of them fail, so multiply the failure probabilities instead."
+    - "stack_availability combines both: turn each layer's copies into one number with in_parallel, then pass those numbers to in_series. cheapest_dr: filter by both limits first, then take the minimum cost, and return None if nothing is left."
+    - "downtime_minutes: (1 - availability) * days * 24 * 60. in_series: math.prod(parts). in_parallel: 1 - (1 - a) ** n. stack_availability: in_series([in_parallel(a, n) for a, n in layers]). cheapest_dr: ok = [o for o in options if o['rto'] <= rto and o['rpo'] <= rpo]; return min(ok, key=lambda o: o['cost'])['name'] if ok else None."

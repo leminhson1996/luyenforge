@@ -1,0 +1,18 @@
+- id: b5c-1
+  front: What is server-side request forgery (SSRF)?
+  back: A bug where the server fetches a URL the attacker supplies, letting the attacker borrow the server's network position to reach internal services (metadata, admin panels, other hosts) they could not reach directly.
+- id: b5c-2
+  front: What lives at 169.254.169.254 and why do attackers want it?
+  back: The instance metadata service (IMDS). Its iam/security-credentials path returns the instance role's short-lived AWS credentials. Reaching it via SSRF yields those credentials.
+- id: b5c-3
+  front: Why does IMDSv1 fall to SSRF but IMDSv2 largely does not?
+  back: IMDSv1 answers any GET from the instance with no proof of intent. IMDSv2 requires a PUT to obtain a session token first, then that token on each read. A plain-GET SSRF cannot do the PUT handshake.
+- id: b5c-4
+  front: The 2019 Capital One breach used which chain?
+  back: SSRF in a web application to the instance metadata service to steal the instance role's credentials, then those credentials to read S3 buckets. The same chain this lab recreates.
+- id: b5c-5
+  front: Once you hold an instance role's stolen credentials, what decides the blast radius?
+  back: The role's permissions. An over-broad instance role turns one SSRF into account-wide compromise; a least-privilege role makes the same theft nearly worthless. This is why IAM scoping matters.
+- id: b5c-6
+  front: Name two configuration changes that each break the SSRF-to-credentials chain.
+  back: "Enforce IMDSv2 (HttpTokens: required) with hop limit 1; and scope the instance role to least privilege. Also: block link-local/private ranges on outbound fetches and pin SSRF destinations."

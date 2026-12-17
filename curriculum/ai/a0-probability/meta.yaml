@@ -1,0 +1,18 @@
+skill: a0-probability
+title: Probability that survives contact with data
+minutes: 30
+explain_prompt: >
+  Explain to a backend engineer who has never done ML why minimising cross-entropy is the
+  same thing as maximum likelihood, and why you compute it from logits with log-sum-exp
+  rather than from probabilities. Use the words "negative log-likelihood" and "overflow".
+exercise:
+  id: a0-probability-ex
+  title: Bayes' rule, Gaussian MLE, log-sum-exp, cross-entropy & KL divergence
+  entry_file: solution.py
+  starter: starter.py
+  tests: tests
+  timeout_seconds: 30
+  hints:
+    - "Two themes. Bayes: the denominator is the probability of an alert from any cause, true positives plus false positives. Numerics: never call np.exp on a raw logit. Subtract the maximum first."
+    - "logsumexp: m = max along the axis (keepdims=True), result = m + log(sum(exp(z - m))). Build log_softmax as z minus logsumexp, and cross_entropy on top of log_softmax, so you never take the log of a probability that underflowed to 0. The gradient of the mean loss with respect to the logits is (softmax − one_hot) / n."
+    - "bayes: ev = s*prior + fpr*(1-prior); return 0.0 if ev == 0 else s*prior/ev. gaussian_mle: mu = x.mean(); var = np.mean((x-mu)**2). logsumexp: m = z.max(axis=axis, keepdims=True); return np.squeeze(m, axis=axis) + np.log(np.exp(z-m).sum(axis=axis)). log_softmax: z - logsumexp(z, axis=-1)[..., None]. cross_entropy: lp = log_softmax(logits); loss = -lp[np.arange(n), labels].mean(); d = np.exp(lp); d[np.arange(n), labels] -= 1; return loss, d/n. kl: mask = p > 0; inf if any q[mask] == 0, else sum(p[mask] * (log p[mask] - log q[mask]))."

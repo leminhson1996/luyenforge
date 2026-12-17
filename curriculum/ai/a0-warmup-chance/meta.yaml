@@ -1,0 +1,18 @@
+skill: a0-warmup-chance
+title: "Warm-up: chance, averages and logs"
+minutes: 15
+explain_prompt: >
+  In your own words, as if to a colleague who has forgotten school maths: what is a
+  conditional probability, why is "99% of attacks trigger the alert" not the same as "99% of
+  alerts are attacks", and why does ML use the log of a probability? Use small counts.
+exercise:
+  id: a0-warmup-chance-ex
+  title: Counting, mean & variance, softmax, surprise
+  entry_file: solution.py
+  starter: starter.py
+  tests: tests
+  timeout_seconds: 20
+  hints:
+    - "conditional: you are told B happened, so only the B cases count. Divide the cases with both by the cases with B."
+    - "Variance needs the mean first: then average the squared distances from it. Softmax has two steps: math.exp of every score, then divide each by their total. Surprise is minus the log."
+    - "conditional: return both / b_total. mean_and_variance: m = sum(xs) / len(xs); v = sum((x - m) ** 2 for x in xs) / len(xs); return m, v. softmax: e = [math.exp(s) for s in scores]; t = sum(e); return [x / t for x in e]. surprise: return -math.log(p)."

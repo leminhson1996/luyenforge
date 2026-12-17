@@ -1,0 +1,15 @@
+- id: a0g-1
+  front: Why is the central difference O(h²) accurate while the forward difference is only O(h)?
+  back: In the Taylor expansions of f(x+h) and f(x−h), the even terms (including the h²·f'' term) cancel when you subtract, so the first error term is h²·f'''/6.
+- id: a0g-2
+  front: Why not use h = 1e-12 for numerical gradients in float64?
+  back: Floating-point cancellation. f(x+h) − f(x−h) loses most significant digits, so round-off error (~ε/h) dominates. h ≈ 1e-5 balances truncation against round-off.
+- id: a0g-3
+  front: Gradient of MSE L = (1/n)‖Xw + b − y‖² with respect to w and b?
+  back: "dw = (2/n)·Xᵀr, db = (2/n)·Σr, where r = Xw + b − y."
+- id: a0g-4
+  front: What is gradient checking, and when do you use it?
+  back: Comparing an analytical (backprop) gradient with a numerical central-difference gradient on small inputs. Use it to test any new layer or autograd op. It costs 2 evaluations per parameter, so never use it in training.
+- id: a0g-5
+  front: Gradient descent on a quadratic loss diverges when the learning rate exceeds what?
+  back: 2/λ_max, where λ_max is the largest eigenvalue of the Hessian (for MSE, (2/n)XᵀX).

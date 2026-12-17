@@ -1,0 +1,19 @@
+skill: b0-linux-net
+title: Linux & networking, the attacker's view
+minutes: 15
+explain_prompt: >
+  Explain why binding a service to 127.0.0.1 is not an access control, and why one setuid
+  bit on an ordinary tool can hand a low-privileged user the whole machine. Say what you
+  would check on a server you run to find both problems.
+lab:
+  id: b0-linux-net-lab
+  title: "Lab: from a low-privileged shell to root's files"
+  objective: You have a shell as the user hacker on web01. Read /root/flag.txt and submit the flag.
+  compose: lab/docker-compose.yml
+  shell:
+    service: box
+    user: hacker
+  hints:
+    - "Enumerate before anything else. What is listening on this machine (try ss -tlnp), and what does it serve? Read everything you can reach, including any notes left on disk."
+    - "The notes mention a quick fix that gave a file-search tool its owner's rights. List every setuid file with: find / -perm -4000 -type f 2>/dev/null. One entry does not belong in a default install."
+    - "find is setuid root, and find can run commands with -exec. Anything it executes runs as root. Look up the find entry on GTFOBins, or try: find /root/flag.txt -exec cat {} \\;"

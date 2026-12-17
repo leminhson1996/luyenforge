@@ -1,0 +1,254 @@
+# Forge skill graph.
+# Every skill is a node. A skill unlocks when all its prereqs are "practiced",
+# "mastered" or "tested_out". Skills without a lesson folder show as "planned".
+# stage: ordering inside a track (A0, A1, ... / B0 ... / D0 ... / S0 ...).
+
+tracks:
+  ai:
+    name: AI from Foundations
+    color: "#8b5cf6"
+  cyber:
+    name: Cybersecurity
+    color: "#ef4444"
+  bizdev:
+    name: Business Development
+    color: "#10b981"
+  cloud:
+    name: Cloud Solutions Architect
+    color: "#0ea5e9"
+  cross:
+    name: "Build, Secure & Sell AI"
+    color: "#f59e0b"
+
+skills:
+  # ---------------- Track A: AI ----------------
+  - id: a0-warmup-vectors
+    track: ai
+    stage: A0
+    title: "Warm-up: vectors and matrices"
+    summary: A gentle refresher on dot products, length and matrix shapes, with small numbers.
+    prereqs: []
+  - id: a0-warmup-slopes
+    track: ai
+    stage: A0
+    title: "Warm-up: slopes and derivatives"
+    summary: What a derivative means, the chain rule, and walking downhill, without heavy calculus.
+    prereqs: []
+  - id: a0-warmup-chance
+    track: ai
+    stage: A0
+    title: "Warm-up: chance, averages and logs"
+    summary: Conditional probability by counting, mean and variance, logs, and softmax by hand.
+    prereqs: []
+  - id: a0-linear-algebra
+    track: ai
+    stage: A0
+    title: Linear algebra for ML
+    summary: Vectors, matrices, rank, eigen-decomposition, SVD — implemented in NumPy.
+    prereqs: [a0-warmup-vectors]
+  - id: a0-gradients
+    track: ai
+    stage: A0
+    title: Gradients you can trust
+    summary: Derivatives, numerical gradient checking, the MSE gradient, gradient descent.
+    prereqs: [a0-warmup-vectors, a0-warmup-slopes]
+  - id: a0-probability
+    track: ai
+    stage: A0
+    title: Probability & statistics
+    summary: Bayes, distributions, expectation/variance, maximum likelihood.
+    prereqs: [a0-warmup-slopes, a0-warmup-chance]
+  - id: a1-classical-ml
+    track: ai
+    stage: A1
+    title: Classical ML from scratch
+    summary: Linear/logistic regression, regularisation, evaluation, bias-variance.
+    prereqs: [a0-linear-algebra, a0-gradients, a0-probability]
+  - id: a2-autograd
+    track: ai
+    stage: A2
+    title: Build an autograd engine
+    summary: Computational graphs, reverse-mode autodiff, MLPs, optimisers.
+    prereqs: [a1-classical-ml]
+  - id: a3-transformer
+    track: ai
+    stage: A3
+    title: Transformer from scratch
+    summary: Attention, positional encodings, a tiny GPT trained to a target loss.
+    prereqs: [a2-autograd]
+  - id: a4-llm-training
+    track: ai
+    stage: A4
+    title: Modern LLM training
+    summary: BPE tokenisation, pretraining, LoRA fine-tuning, DPO, evals.
+    prereqs: [a3-transformer]
+  - id: a6-ai-systems
+    track: ai
+    stage: A6
+    title: AI systems at scale
+    summary: Distributed training, KV cache, quantisation, batching, serving.
+    prereqs: [a4-llm-training]
+
+  # ---------------- Track B: Cyber ----------------
+  - id: b0-linux-net
+    track: cyber
+    stage: B0
+    title: Linux & networking (attacker's view)
+    summary: Permissions, processes, sockets, TCP/IP, DNS, HTTP internals.
+    prereqs: []
+  - id: b0-c-memory
+    track: cyber
+    stage: B0
+    title: C, memory & assembly
+    summary: Stack/heap layout, pointers, calling conventions, x86-64 basics.
+    prereqs: []
+  - id: b5-iam-eval
+    track: cyber
+    stage: B5
+    title: Think like the IAM policy engine
+    summary: AWS policy evaluation logic and IAM privilege-escalation paths.
+    prereqs: []
+  - id: b5-cloud-privesc
+    track: cyber
+    stage: B5
+    title: Cloud privilege escalation lab
+    summary: Exploit and then fix misconfigured IAM, metadata services and Kubernetes RBAC.
+    prereqs: [b5-iam-eval]
+  - id: b1-web-attacks
+    track: cyber
+    stage: B1
+    title: Attack the systems you used to build
+    summary: SQLi, XSS, SSRF, IDOR, auth/session flaws against local targets.
+    prereqs: [b0-linux-net]
+  - id: b2-crypto
+    track: cyber
+    stage: B2
+    title: Breaking cryptography
+    summary: Block cipher modes, padding oracles, hash length extension, RSA pitfalls.
+    prereqs: [b0-c-memory]
+  - id: b3-exploitation
+    track: cyber
+    stage: B3
+    title: Binary exploitation
+    summary: Buffer overflows, ROP, format strings, mitigations (ASLR, NX, canaries).
+    prereqs: [b0-c-memory]
+  - id: b4-detection
+    track: cyber
+    stage: B4
+    title: Detection engineering
+    summary: Logs, SIEM queries, Sigma rules, incident response.
+    prereqs: [b1-web-attacks]
+
+  # ---------------- Track D: BizDev ----------------
+  - id: d0-financials
+    track: bizdev
+    stage: D0
+    title: Reading financial statements
+    summary: P&L, balance sheet, cash flow — and why profit is not cash.
+    prereqs: []
+  - id: d0-unit-economics
+    track: bizdev
+    stage: D0
+    title: Unit economics
+    summary: CAC, LTV, payback, cohorts — model the business like a system.
+    prereqs: []
+  - id: d1-market-sizing
+    track: bizdev
+    stage: D1
+    title: Market sizing & strategy
+    summary: TAM/SAM/SOM, competitive analysis, positioning.
+    prereqs: [d0-unit-economics]
+  - id: d2-outreach
+    track: bizdev
+    stage: D2
+    title: Prospecting & outreach
+    summary: ICP, lead research, cold email, value propositions.
+    prereqs: [d0-unit-economics]
+  - id: d3-discovery
+    track: bizdev
+    stage: D3
+    title: Discovery & sales calls
+    summary: SPIN, MEDDICC, objection handling — practised in the role-play simulator.
+    prereqs: [d2-outreach]
+  - id: d4-negotiation
+    track: bizdev
+    stage: D4
+    title: Negotiation & deals
+    summary: BATNA, anchoring, concessions, pricing models.
+    prereqs: [d3-discovery]
+  - id: d5-gtm
+    track: bizdev
+    stage: D5
+    title: Go-to-market
+    summary: Channels, partnerships, pipeline metrics, GTM plans.
+    prereqs: [d1-market-sizing, d3-discovery]
+
+  # ---------------- Track S: Cloud Solutions Architect ----------------
+  - id: s0-availability
+    track: cloud
+    stage: S0
+    title: Availability & disaster recovery
+    summary: Nines, redundancy maths, RTO/RPO and the cheapest DR strategy that fits.
+    prereqs: []
+  - id: s0-vpc
+    track: cloud
+    stage: S0
+    title: Cloud network design
+    summary: CIDR planning, subnets, routing, and connecting VPCs without regret.
+    prereqs: []
+  - id: s1-cost
+    track: cloud
+    stage: S1
+    title: Cost modelling
+    summary: Unit cost, commitments, data transfer and serverless break-even.
+    prereqs: [s0-availability]
+  - id: s1-data-stores
+    track: cloud
+    stage: S1
+    title: Choosing data stores
+    summary: Relational, key-value, search, cache and object storage, chosen by access pattern.
+    prereqs: [s0-availability]
+  - id: s2-requirements
+    track: cloud
+    stage: S2
+    title: Run the architecture conversation
+    summary: Turn vague wishes into numbers, weigh options and recommend one, in a role-play.
+    prereqs: [s0-availability, s1-cost]
+  - id: s2-security-architecture
+    track: cloud
+    stage: S2
+    title: Security architecture
+    summary: Multi-account structure, identity boundaries, encryption and guardrails.
+    prereqs: [s0-vpc, b5-iam-eval]
+  - id: s3-integration
+    track: cloud
+    stage: S3
+    title: Event-driven & integration patterns
+    summary: Queues, streams, idempotency, sagas, and when synchronous is fine.
+    prereqs: [s1-data-stores]
+  - id: s3-migration
+    track: cloud
+    stage: S3
+    title: Migration & modernisation
+    summary: The 7 Rs, strangler fig, data cutover and rollback planning.
+    prereqs: [s2-requirements, s0-vpc]
+  - id: s4-architecture-review
+    track: cloud
+    stage: S4
+    title: "Capstone: design and defend"
+    summary: Write a full design with ADRs and a cost model, then defend it in a review.
+    prereqs: [s2-security-architecture, s3-integration, s3-migration]
+
+  # ---------------- Track C: Convergence ----------------
+  - id: c1-ai-security
+    track: cross
+    stage: C1
+    title: AI security
+    summary: Prompt injection, adversarial examples, data poisoning, securing agents.
+    prereqs: [a3-transformer, b1-web-attacks]
+  - id: c2-capstone
+    track: cross
+    stage: C2
+    title: "Capstone: build, secure, sell"
+    summary: Ship an AI-security product prototype, pentest it, and pitch it to real buyers.
+    prereqs: [c1-ai-security, d5-gtm]

@@ -1,0 +1,23 @@
+# A vulnerable shop API and an attacker box, on a network with no way out.
+services:
+  shop:
+    image: ${FORGE_LAB_IMAGE}
+    hostname: shop
+    environment:
+      - FORGE_FLAG=${FORGE_FLAG}
+    volumes:
+      - ./shop:/app:ro
+    command: ["python", "/app/app.py"]
+    networks: [lab]
+    mem_limit: 256m
+    pids_limit: 128
+  attacker:
+    image: ${FORGE_LAB_IMAGE}
+    hostname: attacker
+    command: ["sleep", "infinity"]
+    networks: [lab]
+    mem_limit: 256m
+    pids_limit: 256
+networks:
+  lab:
+    internal: true

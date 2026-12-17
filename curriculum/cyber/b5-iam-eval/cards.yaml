@@ -1,0 +1,18 @@
+- id: b5i-1
+  front: In what order does AWS evaluate identity-policy statements for a request?
+  back: Start from implicit deny. Any matching explicit Deny wins. Otherwise any matching Allow allows. Otherwise the request stays implicitly denied. Statement order never matters.
+- id: b5i-2
+  front: Why does an attacker care whether a denial is implicit or explicit?
+  back: An implicit deny goes away by gaining one more Allow (e.g. attaching a policy). An explicit Deny cannot be overridden by any Allow, so the attacker must remove the Deny itself.
+- id: b5i-3
+  front: Why is iam:PassRole + lambda:CreateFunction + lambda:InvokeFunction a privilege escalation?
+  back: You create a Lambda function that runs as a more privileged role (PassRole lets you assign it), then invoke it. Your code now runs with that role's permissions.
+- id: b5i-4
+  front: "A policy allows s3:ListBucket on arn:aws:s3:::data/*. Why does listing fail?"
+  back: ListBucket is a bucket-level action and needs the bucket ARN arn:aws:s3:::data. The pattern data/* only matches object ARNs.
+- id: b5i-5
+  front: Which is case-sensitive in IAM policies, actions or resource ARNs?
+  back: Resource ARNs are case-sensitive. Action names are case-insensitive.
+- id: b5i-6
+  front: Name three single IAM permissions that are "admin in disguise".
+  back: "Any three of: iam:CreatePolicyVersion, iam:SetDefaultPolicyVersion, iam:AttachUserPolicy, iam:PutUserPolicy, iam:AddUserToGroup, iam:CreateAccessKey, iam:UpdateLoginProfile."

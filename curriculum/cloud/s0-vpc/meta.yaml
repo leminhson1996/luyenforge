@@ -1,0 +1,17 @@
+skill: s0-vpc
+title: Network design you won't regret
+minutes: 20
+explain_prompt: >
+  Explain to a developer why you would not give every VPC the range 10.0.0.0/16, what makes a
+  subnet "private", and how a router chooses between two routes that both match an address.
+exercise:
+  id: s0-vpc-ex
+  title: Plan subnets, catch overlaps and route packets
+  entry_file: solution.py
+  starter: starter.py
+  tests: tests
+  timeout_seconds: 20
+  hints:
+    - "Python's ipaddress module does the hard part: ip_network(cidr) has num_addresses, overlaps(other) and subnets(new_prefix=...)."
+    - "plan_subnets: take subnets from one iterator with next(), looping over tiers on the outside and zones on the inside. Check that there are enough before you start. next_hop: among the routes that contain the address, the one with the largest prefixlen wins."
+    - "usable: ip_network(cidr).num_addresses - 5. find_overlaps: use itertools.combinations(sorted(vpcs), 2) and keep pairs whose networks overlap. plan_subnets: nets = list(ip_network(vpc).subnets(new_prefix=prefix)); raise ValueError if len(nets) < len(tiers)*len(zones); it = iter(nets); return {(t, z): str(next(it)) for t in tiers for z in zones}. next_hop: matches = [(ip_network(c).prefixlen, target) for c, target in routes.items() if ip_address(ip) in ip_network(c)]; return max(matches)[1] if matches else None."

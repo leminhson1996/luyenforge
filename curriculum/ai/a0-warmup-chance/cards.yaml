@@ -1,0 +1,18 @@
+- id: a0wc-1
+  front: How do you read P(A | B), and how do you get it from counts?
+  back: "\"The probability of A given B.\" Keep only the cases where B is true, and find what fraction of them also have A: count(A and B) / count(B)."
+- id: a0wc-2
+  front: Why is P(alert | attack) not the same as P(attack | alert)?
+  back: They divide by different groups. The first looks only at attacks, the second only at alerts. When attacks are rare, most alerts can be false even if almost every attack triggers one.
+- id: a0wc-3
+  front: What are the mean and variance of [2, 4, 6]?
+  back: "Mean = 12 / 3 = 4. Variance = average squared distance from the mean = (4 + 0 + 4) / 3 ≈ 2.67."
+- id: a0wc-4
+  front: What are the two steps of softmax?
+  back: "1. Take e^x of every score, which makes them positive. 2. Divide each by the total, so they add up to 1."
+- id: a0wc-5
+  front: Why does ML work with logs of probabilities?
+  back: "Logs turn multiplication into addition: log(a·b) = log a + log b. Multiplying many small probabilities rounds to 0 on a computer, while adding their logs works fine."
+- id: a0wc-6
+  front: What does −log p measure, where p is the probability the model gave to the right answer?
+  back: "How surprised the model was. It is 0 when p = 1 and grows large as p approaches 0. Its average is the cross-entropy loss."

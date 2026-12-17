@@ -1,0 +1,21 @@
+skill: b1-web-attacks
+title: Attack the systems you used to build
+minutes: 20
+explain_prompt: >
+  Explain SQL injection as a case of data being treated as code, and why input escaping is
+  not the fix but parameterised queries are. Give the exact before/after for one vulnerable
+  query, and say what else you would add as defence in depth.
+lab:
+  id: b1-web-attacks-lab
+  title: "Lab: read a secret out of a vulnerable shop API"
+  objective: >
+    The shop API builds SQL by string concatenation. Reach it from the attacker box, confirm
+    the injection, and read the flag out of the secrets table it never means to expose.
+  compose: lab/docker-compose.yml
+  shell:
+    service: attacker
+    user: hacker
+  hints:
+    - "You are on the attacker box; the API is at http://shop:8000. Start with: curl -s http://shop:8000/ to see the endpoints. Try a normal /search?q= and a normal /login, then feed a single quote (') into each and read the error."
+    - "The /search query is: ... WHERE hidden = 0 AND name LIKE '%<q>%'. A UNION SELECT adds your own rows. First find how many columns the SELECT returns (the search returns two), then union matching columns. Remember to close the quote and comment out the rest with -- ."
+    - "URL-encode the payload. Try: curl -s \"http://shop:8000/search\" --data-urlencode \"q=' UNION SELECT name, value FROM secrets -- \" -G   (or the same idea on /login to bypass the password with ' OR '1'='1' -- )."

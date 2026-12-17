@@ -1,0 +1,15 @@
+- id: s1c-1
+  front: What are the three kinds of cloud cost, and which one is most often forgotten?
+  back: "Provisioned (grows with time), per use (grows with traffic) and data movement (grows with bytes). Data movement is the one people forget: egress, cross-zone traffic and NAT processing."
+- id: s1c-2
+  front: 70% of compute is covered by a commitment at a 30% discount. How much does the compute bill fall?
+  back: "0.7 × 0.3 = 21%."
+- id: s1c-3
+  front: Why right-size before buying a commitment?
+  back: Otherwise you commit to paying for the oversized capacity for the whole term.
+- id: s1c-4
+  front: How do you find the traffic at which serverless and always-on cost the same?
+  back: Divide the monthly server cost by the serverless price per million requests. Below that, serverless is cheaper. Above it, servers are.
+- id: s1c-5
+  front: A private service reads a lot from S3 and the NAT bill is high. What is the first fix?
+  back: An S3 gateway endpoint. It is free, and that traffic no longer passes through the NAT gateway.

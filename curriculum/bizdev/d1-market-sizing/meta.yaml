@@ -1,0 +1,34 @@
+skill: d1-market-sizing
+title: Market sizing & strategy
+minutes: 20
+explain_prompt: >
+  Explain the difference between TAM, SAM and SOM, why pitching TAM as revenue is a mistake,
+  and why you compute a market both top-down and bottom-up. Then say what the real output of
+  a market model is, beyond the final number.
+model:
+  id: d1-market-sizing-model
+  title: Size an AI-security market (TAM / SAM / SOM)
+  intro: >
+    Build the market model from the inputs. Write a formula in each computed cell that
+    references the input names, not fixed numbers. The grader also runs your formulas on
+    hidden alternative inputs, so a hard-coded answer will fail. You may use + - * / and
+    min/max/abs/round.
+  inputs:
+    - {name: target_companies, label: Target companies in the region (fit the profile), value: 12000, unit: companies}
+    - {name: have_budget_rate, label: Fraction with budget and the problem today, value: 0.15, unit: fraction}
+    - {name: annual_price, label: Annual contract value, value: 20000, unit: $}
+    - {name: win_share, label: Share you can win in 3 years, value: 0.08, unit: fraction}
+    - {name: tam_companies, label: Total companies with the problem worldwide (TAM), value: 500000, unit: companies}
+  cells:
+    - {name: sam_customers, label: SAM in customers (budget + problem), solution: "target_companies * have_budget_rate", unit: customers}
+    - {name: sam_revenue, label: SAM in annual revenue, solution: "target_companies * have_budget_rate * annual_price", unit: $}
+    - {name: som_revenue, label: Obtainable annual revenue (SOM), solution: "sam_revenue * win_share", unit: $}
+    - {name: customers_needed, label: Customers implied by SOM at this price, solution: "som_revenue / annual_price", unit: customers}
+    - {name: tam_multiple, label: TAM revenue as a multiple of your SOM, solution: "tam_companies * annual_price / som_revenue", unit: x}
+  cases:
+    - {target_companies: 8000, have_budget_rate: 0.25, annual_price: 15000, win_share: 0.05, tam_companies: 300000}
+    - {target_companies: 20000, have_budget_rate: 0.1, annual_price: 50000, win_share: 0.12, tam_companies: 900000}
+  hints:
+    - "Work from the nested circles. SAM customers is the target companies narrowed by the fraction that have budget and the problem. Reference the input names directly."
+    - "Chain the cells: sam_revenue is SAM customers times the annual price; som_revenue applies your win share to sam_revenue. customers_needed divides som_revenue back by the price (it should equal sam_customers times win_share)."
+    - "sam_customers = target_companies * have_budget_rate. sam_revenue = that * annual_price (or target_companies * have_budget_rate * annual_price). som_revenue = sam_revenue * win_share. customers_needed = som_revenue / annual_price. tam_multiple = tam_companies * annual_price / som_revenue."

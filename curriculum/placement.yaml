@@ -1,0 +1,194 @@
+# Placement test. A skill is marked "tested_out" only if EVERY question
+# for that skill is answered correctly. Answers are graded server-side.
+# Questions are aimed at a senior engineer: they check intuition, not trivia.
+
+questions:
+  # ---- b0-linux-net ----
+  - id: ln1
+    skill: b0-linux-net
+    question: >
+      A server in a Docker container listens on 127.0.0.1:8080. You ran it with
+      `-p 8080:8080` on the default bridge network. Can the host reach it via localhost:8080?
+    options:
+      - "Yes — -p forwards the port regardless of bind address"
+      - "No — the forwarded traffic arrives on the container's eth0, not its loopback"
+      - "Only if the host runs Linux, not macOS"
+      - "Only over UDP"
+    answer: 1
+    explanation: >
+      Docker forwards to the container's network interface IP. A process bound only to the
+      container's loopback never sees that traffic. Bind to 0.0.0.0 inside the container.
+  - id: ln2
+    skill: b0-linux-net
+    question: Which permission bit makes an executable run with its *owner's* privileges, a classic local privesc vector?
+    options: ["Sticky bit", "setgid on a directory", "setuid", "umask 022"]
+    answer: 2
+    explanation: setuid (e.g. -rwsr-xr-x) runs the binary as its owner. A setuid-root binary with a bug means root.
+  - id: ln3
+    skill: b0-linux-net
+    question: A busy server shows thousands of sockets in TIME_WAIT. Which side of a TCP connection enters TIME_WAIT?
+    options:
+      - The side that sent the first SYN
+      - The side that actively closes the connection first
+      - Always the server
+      - The side with the smaller receive window
+    answer: 1
+    explanation: The active closer holds TIME_WAIT (2×MSL) so late segments can't corrupt a new connection on the same 4-tuple.
+  - id: ln4
+    skill: b0-linux-net
+    question: "What does `curl -H 'Host: admin.internal' http://10.0.0.5/` let an attacker probe?"
+    options:
+      - DNS rebinding on the client
+      - Whether the server at 10.0.0.5 routes a hidden virtual host by Host header
+      - Whether TLS SNI is enforced
+      - ARP spoofing on the local network
+    answer: 1
+    explanation: Reverse proxies route by Host header. Hidden or internal vhosts are often reachable by just setting the header.
+
+  # ---- b0-c-memory ----
+  - id: cm1
+    skill: b0-c-memory
+    question: "x86-64, inside a function: `char buf[8]; strcpy(buf, input);` with a 40-byte input. What can be overwritten?"
+    options:
+      - Nothing — strcpy stops at the buffer size
+      - Only the heap
+      - Adjacent stack data, the saved frame pointer and the saved return address
+      - Only other local variables declared before buf
+    answer: 2
+    explanation: strcpy copies until NUL. Overflowing a stack buffer walks up toward the saved RBP and the return address. That's the core of stack exploitation.
+  - id: cm2
+    skill: b0-c-memory
+    question: On little-endian x86-64, the 4-byte value 0xdeadbeef is stored in memory (lowest address first) as
+    options: ["de ad be ef", "ef be ad de", "be ef de ad", "ad de ef be"]
+    answer: 1
+    explanation: Least-significant byte first. You'll write addresses into payloads this way constantly.
+
+  # ---- a0-linear-algebra ----
+  - id: la1
+    skill: a0-linear-algebra
+    question: A is a 3×4 matrix. The rank of A is at most
+    options: ["3", "4", "7", "12"]
+    answer: 0
+    explanation: rank ≤ min(rows, cols).
+  - id: la2
+    skill: a0-linear-algebra
+    question: >
+      A diagonalisable matrix has eigenvalues 2 and 0.5. You apply it repeatedly to a random
+      vector and normalise each time. The direction converges to
+    options:
+      - The eigenvector for eigenvalue 0.5
+      - The eigenvector for eigenvalue 2
+      - The zero vector
+      - It oscillates forever
+    answer: 1
+    explanation: This is power iteration. The component along the dominant eigenvector grows as 2^k and the other shrinks as 0.5^k.
+  - id: la3
+    skill: a0-linear-algebra
+    question: For f(x) = xᵀAx with a square matrix A (not necessarily symmetric), ∇f(x) equals
+    options: ["Ax", "2Ax", "(A + Aᵀ)x", "Aᵀx"]
+    answer: 2
+    explanation: Only when A is symmetric does this simplify to 2Ax.
+
+  # ---- a0-probability ----
+  - id: pr1
+    skill: a0-probability
+    question: >
+      A disease has 1% prevalence. A test has 99% sensitivity and a 1% false-positive rate.
+      You test positive. The probability you have the disease is about
+    options: ["99%", "90%", "50%", "1%"]
+    answer: 2
+    explanation: 0.99·0.01 / (0.99·0.01 + 0.01·0.99) = 0.5. Base rates matter, and the same holds for alert triage in security.
+  - id: pr2
+    skill: a0-probability
+    question: Var(2X + 3) equals
+    options: ["2·Var(X) + 3", "4·Var(X)", "4·Var(X) + 9", "2·Var(X)"]
+    answer: 1
+    explanation: Shifts don't change variance. Scaling by a multiplies variance by a².
+  - id: pr3
+    skill: a0-probability
+    question: Minimising cross-entropy loss for a classifier is equivalent to
+    options:
+      - Minimising squared error of the logits
+      - Maximising the log-likelihood of the true labels under the model
+      - Maximising the entropy of the predictions
+      - Minimising the number of misclassifications directly
+    answer: 1
+    explanation: Cross-entropy with one-hot targets is the negative log-likelihood. Most of deep learning is maximum likelihood.
+
+  # ---- d0-financials ----
+  - id: fi1
+    skill: d0-financials
+    question: A company is profitable on its P&L but is running out of cash. The most likely cause is
+    options:
+      - Depreciation expense is too high
+      - Fast-growing receivables and inventory are absorbing cash
+      - Gross margin is too high
+      - It has too much deferred revenue
+    answer: 1
+    explanation: Revenue gets booked before cash is collected. Depreciation is non-cash, and deferred revenue *brings in* cash early.
+  - id: fi2
+    skill: d0-financials
+    question: Gross margin is
+    options:
+      - (Revenue − Operating expenses) / Revenue
+      - (Revenue − Cost of goods sold) / Revenue
+      - Net income / Revenue
+      - (Revenue − CAC) / Revenue
+    answer: 1
+    explanation: COGS is the direct cost of delivering the product, e.g. hosting and support for SaaS.
+  - id: fi3
+    skill: d0-financials
+    question: "SaaS: $100 ARPU/month, 80% gross margin, 2% monthly churn. Simple customer LTV (gross-margin based) is"
+    options: ["$5,000", "$4,000", "$1,600", "$8,000"]
+    answer: 1
+    explanation: 100 × 0.8 / 0.02 = $4,000. The average lifetime is 1/churn = 50 months.
+
+  # ---- s0-availability ----
+  - id: sa1
+    skill: s0-availability
+    question: A request needs three services, each 99.9% available and failing independently. The overall availability is about
+    options: ["99.99%", "99.9%", "99.7%", "97%"]
+    answer: 2
+    explanation: "All three are required, so multiply: 0.999³ ≈ 0.997."
+  - id: sa2
+    skill: s0-availability
+    question: The business accepts 1 hour of downtime and 5 minutes of data loss in a regional disaster. Which is the cheapest strategy that normally fits?
+    options: ["Nightly backup and restore", "Pilot light", "Warm standby", "Active-active"]
+    answer: 1
+    explanation: Pilot light replicates data continuously and starts compute when needed, which takes tens of minutes. Nightly backups miss the 5-minute RPO.
+
+  # ---- s0-vpc ----
+  - id: sv1
+    skill: s0-vpc
+    question: VPC A is peered with B, and B is peered with C. Can A reach C?
+    options:
+      - "Yes, through B"
+      - "No, peering is not transitive"
+      - "Only if the security groups in B allow it"
+      - "Only within one region"
+    answer: 1
+    explanation: Peer A with C directly, or connect all three through a transit gateway.
+  - id: sv2
+    skill: s0-vpc
+    question: "A route table has 0.0.0.0/0 → NAT, 10.0.0.0/8 → transit gateway and 10.1.0.0/16 → local. Where does traffic to 10.1.2.3 go?"
+    options: ["NAT", "Transit gateway", "Local", "It is dropped because the routes conflict"]
+    answer: 2
+    explanation: The longest matching prefix wins, and /16 is the most specific.
+
+  # ---- s1-cost ----
+  - id: sc1
+    skill: s1-cost
+    question: A commitment covers 60% of your compute at a 40% discount. The compute bill falls by
+    options: ["60%", "40%", "24%", "16%"]
+    answer: 2
+    explanation: "0.6 × 0.4 = 0.24. Only the covered share gets the discount."
+  - id: sc2
+    skill: s1-cost
+    question: Services in private subnets read terabytes from S3 in the same region, and NAT charges are high. The best first fix is
+    options:
+      - "A larger NAT gateway"
+      - "An S3 gateway endpoint"
+      - "Moving the services to public subnets"
+      - "Compressing the route table"
+    answer: 1
+    explanation: A gateway endpoint for S3 is free and takes that traffic off the NAT gateway.

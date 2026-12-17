@@ -1,0 +1,15 @@
+- id: s0v-1
+  front: How many usable addresses does a /24 subnet have in AWS, and why?
+  back: "251. A /24 has 256 addresses and AWS reserves 5 in every subnet."
+- id: s0v-2
+  front: What makes a subnet public or private?
+  back: "Its route table. Public: the default route goes to an internet gateway. Private: it goes to a NAT gateway, or there is no default route at all (isolated)."
+- id: s0v-3
+  front: Two routes match the same address. Which one is used?
+  back: The most specific one, meaning the longest prefix. A /16 beats a /8, which beats 0.0.0.0/0.
+- id: s0v-4
+  front: A is peered with B, and B with C. Can A reach C?
+  back: No. VPC peering is not transitive. Peer A with C directly, or use a transit gateway.
+- id: s0v-5
+  front: Two VPCs have overlapping ranges, and one needs a service in the other. What do you use?
+  back: PrivateLink. It exposes a single service through an endpoint, so the overlapping ranges never need to be routed.
