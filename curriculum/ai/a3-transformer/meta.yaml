@@ -1,0 +1,19 @@
+skill: a3-transformer
+title: Transformer from scratch
+minutes: 45
+explain_prompt: >
+  Explain to a backend engineer what happens between a list of token ids going into a GPT
+  and a prediction coming out. Cover what the query, key and value of a token are for, why
+  the scores are divided by the square root of d, why the mask is needed during training,
+  and what would go wrong without position vectors.
+exercise:
+  id: a3-transformer-ex
+  title: A tiny GPT that learns to copy
+  entry_file: solution.py
+  starter: starter.py
+  tests: tests
+  timeout_seconds: 60
+  hints:
+    - "Go top to bottom: each function uses the ones above it, and each has its own test. Write the shape of every intermediate result in a comment. If the numbers are wrong but the shape is right, look at the order of reshape and swapaxes in multi_head_attention."
+    - "softmax: e = (x - max).exp(), then e / e.sum(axis=-1, keepdims=True). causal_mask: np.triu with k=1 keeps only what is above the diagonal. Heads: t.reshape(B, T, n_heads, D // n_heads).swapaxes(1, 2) splits, and out.swapaxes(1, 2).reshape(B, T, D) joins. cross_entropy: pick one probability per position with p[np.arange(B)[:, None], np.arange(T)[None, :], targets]. generate: wrap the last tokens as a batch of one, and read logits.data[0, -1]."
+    - "attention: scores = q @ k.swapaxes(-1, -2) / np.sqrt(q.shape[-1]); add the mask if there is one; weights = softmax(scores); return weights @ v, weights. layer_norm: c = x - x.mean(axis=-1, keepdims=True); var = (c ** 2).mean(axis=-1, keepdims=True); return c / (var + eps) ** 0.5 * gain + bias. block: h = layer_norm(x, ln1...); x = x + multi_head_attention(h, ...); h = layer_norm(x, ln2...); return x + (h @ w1 + b1).relu() @ w2 + b2. gpt: x = params['tok'][tokens] + params['pos'][:T]; loop over the blocks; return layer_norm(x, ln_gain, ln_bias) @ params['head']."

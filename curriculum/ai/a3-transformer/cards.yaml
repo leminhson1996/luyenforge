@@ -1,0 +1,21 @@
+- id: a3t-1
+  front: In attention, what are the query, the key and the value of a token?
+  back: "Query: what this token is looking for. Key: what this token offers to be matched on. Value: what it hands over when it is matched. Each is the token's vector times its own learned matrix."
+- id: a3t-2
+  front: Write the attention formula and say what each step does.
+  back: "softmax(QKᵀ / √d) V. QKᵀ scores every query against every key, √d keeps the scores at a sensible size, softmax turns each row into weights that add up to 1, and V is averaged with those weights."
+- id: a3t-3
+  front: Why are attention scores divided by √d?
+  back: "The dot product of two random vectors with d items has a standard deviation of √d. Without the division, scores grow with the width, softmax puts almost all the weight on one token, and almost no gradient gets through."
+- id: a3t-4
+  front: What does the causal mask do, and why does it add −inf before softmax rather than zeroing weights after it?
+  back: "It stops a token from looking at later ones, which would leak the answer in training. exp(−inf) is 0, so the remaining weights still add up to 1. Zeroing after softmax would leave them adding up to less than 1."
+- id: a3t-5
+  front: Why does a transformer need position information?
+  back: "Attention is a weighted average over a set. Without positions, shuffling the earlier tokens gives the last token exactly the same result, so it cannot tell 'dog bites man' from 'man bites dog'."
+- id: a3t-6
+  front: What do attention and the feed-forward layer each do in a block?
+  back: "Attention moves information between tokens. The feed-forward layer then processes each token on its own. Both are added to the input (the residual path) rather than replacing it."
+- id: a3t-7
+  front: How does the cost of attention grow with the number of tokens, and why?
+  back: "With the square. Every token is scored against every other, so T tokens give a T × T table. Twice the context means four times the scores."
