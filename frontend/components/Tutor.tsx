@@ -86,7 +86,7 @@ export default function Tutor({ skillId, getWork }: { skillId: string; getWork?:
       <div className="flex-1 space-y-3 overflow-y-auto p-3 text-sm">
         {configured === false && (
           <p className="rounded-md border border-amber-500/30 bg-amber-500/10 p-2 text-amber-100">
-            The tutor needs Claude. Install Claude Code, run <code>claude</code> once to log in, then restart Forge.
+            The tutor needs Claude. Install Claude Code, run <code>claude</code> once to log in, then restart LuyenForge.
           </p>
         )}
         {configured && messages.length === 0 && (

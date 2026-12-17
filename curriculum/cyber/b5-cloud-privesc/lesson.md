@@ -1,6 +1,6 @@
 # Cloud privilege escalation: SSRF to instance credentials
 
-This is the attack that turns one web bug into control of a cloud account, and it is the one your background makes you fastest at. You know how a cloud instance gets its permissions. Here you chain a server-side request forgery (SSRF) in an app to the instance metadata service, steal the instance role's credentials, and use them to read a bucket you were never granted. The whole "cloud" runs offline in containers.
+This is the attack that turns one web bug into control of a cloud account, and it is the one a cloud background helps with most. You know how a cloud instance gets its permissions. Here you chain a server-side request forgery (SSRF) in an app to the instance metadata service, steal the instance role's credentials, and use them to read a bucket you were never granted. The whole "cloud" runs offline in containers.
 
 ## 1. SSRF: make the server fetch for you
 

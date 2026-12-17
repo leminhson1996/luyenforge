@@ -1,4 +1,4 @@
-"""Forge API. Run with ./dev.sh (or: uv run uvicorn forge.main:app --port 8710)."""
+"""LuyenForge API. Run with ./dev.sh (or: uv run uvicorn forge.main:app --port 8710)."""
 from __future__ import annotations
 
 import asyncio
@@ -23,10 +23,10 @@ from .scheduler import CardState, schedule
 
 # ---------------------------------------------------------------- local-only guard
 #
-# Forge runs code and opens shells, and it has no login: it relies on only being
+# LuyenForge runs code and opens shells, and it has no login: it relies on only being
 # reachable from this machine's browser. Two checks keep other websites out:
 #   Host    must be a local name, which defeats DNS rebinding.
-#   Origin  when a browser sends one, must be the Forge UI, which stops any
+#   Origin  when a browser sends one, must be the LuyenForge UI, which stops any
 #           other site from driving the API (or the terminal WebSocket) for you.
 
 def _allowed_hosts() -> set[str]:
@@ -53,13 +53,13 @@ async def lifespan(_: FastAPI):
     await asyncio.to_thread(labs.stop_all)
 
 
-app = FastAPI(title="Forge", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="LuyenForge", version="1.0.0", lifespan=lifespan)
 
 
 @app.middleware("http")
 async def local_only(request: Request, call_next):
     if _hostname(request.headers.get("host", "")) not in _allowed_hosts():
-        return JSONResponse({"detail": "Forge only answers on localhost."}, status_code=403)
+        return JSONResponse({"detail": "LuyenForge only answers on localhost."}, status_code=403)
     if request.method not in ("GET", "HEAD", "OPTIONS"):
         if not _origin_ok(request.headers.get("origin")):
             return JSONResponse({"detail": "Cross-site request refused."}, status_code=403)

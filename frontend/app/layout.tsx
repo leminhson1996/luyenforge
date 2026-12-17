@@ -3,7 +3,7 @@ import Nav from "@/components/Nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Forge",
+  title: "LuyenForge",
   description: "Daily practice for AI, cybersecurity, cloud architecture and business development",
 };
 

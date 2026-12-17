@@ -1,4 +1,4 @@
-# Forge
+# LuyenForge
 
 A daily learning system built around practice, not reading, across five tracks:
 
@@ -6,18 +6,25 @@ A daily learning system built around practice, not reading, across five tracks:
 - **Cybersecurity** — cloud security, web attacks, exploitation, detection
 - **Cloud solutions architect** — availability → network design → cost → requirements → architecture review
 - **Business development** — unit economics → market sizing → outreach → sales → negotiation
-- **Build, secure & sell AI** — where they meet (your career edge)
+- **Build, secure & sell AI** — where they meet
 
 Every skill runs the same loop: **learn → practise (graded) → explain it back → review later**, and the
 daily planner picks what you do each day from what is due, unlocked and weak.
 
+Free and open source under the [MIT License](LICENSE). It runs on your own computer and keeps your progress there.
+Some skills are still marked "coming soon"; [contributions](CONTRIBUTING.md) are welcome.
+
 ## Run it
 
+You need [uv](https://docs.astral.sh/uv/), Node 20.9+ and, for the sandbox and labs, Docker. Use macOS, Linux or WSL.
+
 ```bash
+git clone https://github.com/leminhson1996/luyenforge.git
+cd luyenforge
 ./dev.sh
 ```
 
-Open <http://127.0.0.1:3710>. Needs `uv`, Node 20+, and (for the sandbox and labs) Docker Desktop.
+Open <http://127.0.0.1:3710>. The first start installs the dependencies, so it takes a few minutes.
 First load fetches the code editor from a CDN, so it needs internet once.
 
 Ports: `FORGE_API_PORT` (default 8710), `FORGE_WEB_PORT` (default 3710).
@@ -27,8 +34,11 @@ Ports: `FORGE_API_PORT` (default 8710), `FORGE_WEB_PORT` (default 3710).
 The Socratic tutor, explain-back grading and the sales/negotiation role-plays run through the `claude`
 command (Claude Code) and count against the account it is logged in to; no API key is needed. They are
 optional: without it everything else works, and those features show a clear "set me up" message. To
-enable them, install Claude Code, run `claude` once to log in, then restart Forge. Set `FORGE_MODEL`
+enable them, install Claude Code, run `claude` once to log in, then restart LuyenForge. Set `FORGE_MODEL`
 to change the model, or `FORGE_AI=off` to force them off.
+
+To fit the explanations to you, describe yourself in `backend/data/learner.md`: what you know, what you
+have forgotten, what you want to learn. It stays out of git, but is sent to Claude with your questions.
 
 ### Optional: Docker sandbox and labs
 
@@ -92,7 +102,7 @@ In a lesson's `meta.yaml`, give exactly one of:
 
 ## Security notes
 
-- Forge has no login; it relies on being reachable only from your machine. The backend enforces this: it
+- LuyenForge has no login; it relies on being reachable only from your machine. The backend enforces this: it
   answers only on localhost (defeats DNS rebinding) and refuses cross-site writes and WebSocket upgrades.
   Don't expose the ports to a network.
 - Graded code runs in the Docker sandbox when available, otherwise locally. Only run your own code in
@@ -103,7 +113,7 @@ In a lesson's `meta.yaml`, give exactly one of:
 ## Testing
 
 ```bash
-cd backend && uv run pytest        # 30 tests: API, security, scheduler, grading, content
+cd backend && uv run pytest        # 31 tests: API, security, scheduler, grading, content
 cd frontend && npx tsc --noEmit    # type-check
 ```
 
@@ -117,3 +127,7 @@ weekends. Change it in `backend/forge/progress.py`.
 Add the skill to `curriculum/skills.yaml`, create `curriculum/<track>/<skill-id>/` with `meta.yaml`,
 `lesson.md`, `cards.yaml` and the practice files, and reload — content is re-read on every request.
 `uv run pytest` checks the whole curriculum loads and is consistent.
+
+## License
+
+[MIT](LICENSE): use, change and share it freely, including commercially, as long as you keep the licence notice.

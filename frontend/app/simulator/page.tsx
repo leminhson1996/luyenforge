@@ -37,7 +37,7 @@ export function NotConfiguredNotice() {
   return (
     <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-100">
       The simulator needs Claude. Install Claude Code, run <code>claude</code> once to log in, then restart
-      Forge. You can read the scenarios below, but you can&apos;t start one
+      LuyenForge. You can read the scenarios below, but you can&apos;t start one
       until it&apos;s set up.
     </div>
   );

@@ -346,3 +346,13 @@ def test_progress_report(client, monkeypatch):
     assert rep["streak"] >= 1 and len(rep["tracks"]) == 5
     assert rep["totals"]["journal_entries"] == 1
     assert len(rep["activity"]) == rep["days"]
+
+
+def test_learner_profile_is_optional(client, tmp_path):
+    from forge import ai
+
+    assert ai._learner() == ai.DEFAULT_LEARNER
+    (tmp_path / "learner.md").write_text("Knows {maths}, new to the cloud.", encoding="utf-8")
+    assert ai._learner() == "Knows {maths}, new to the cloud."
+    # braces in the profile must survive prompt formatting
+    assert "{maths}" in ai.TUTOR_SYSTEM.format(learner=ai._learner(), title="t", body="b")

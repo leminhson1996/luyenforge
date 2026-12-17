@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts Forge: API on 127.0.0.1:8710 and the web UI on http://127.0.0.1:3710
+# Starts LuyenForge: API on 127.0.0.1:8710 and the web UI on http://127.0.0.1:3710
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -25,6 +25,6 @@ fi
 API_PID=$!
 trap 'kill "$API_PID" 2>/dev/null || true' EXIT
 
-echo "Forge → http://127.0.0.1:$WEB_PORT"
+echo "LuyenForge → http://127.0.0.1:$WEB_PORT"
 cd frontend
 FORGE_API="http://127.0.0.1:$API_PORT" npx next dev --hostname 127.0.0.1 --port "$WEB_PORT"

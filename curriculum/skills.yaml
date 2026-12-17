@@ -1,4 +1,4 @@
-# Forge skill graph.
+# LuyenForge skill graph.
 # Every skill is a node. A skill unlocks when all its prereqs are "practiced",
 # "mastered" or "tested_out". Skills without a lesson folder show as "planned".
 # stage: ordering inside a track (A0, A1, ... / B0 ... / D0 ... / S0 ...).

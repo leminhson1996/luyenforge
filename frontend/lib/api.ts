@@ -10,7 +10,7 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
       headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
     });
   } catch {
-    throw new Error("Can't reach Forge. Is the app still running?");
+    throw new Error("Can't reach LuyenForge. Is the app still running?");
   }
   if (!res.ok) {
     let detail = "";
@@ -20,7 +20,7 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     } catch {
       detail =
         res.status >= 500
-          ? "Can't reach the Forge backend. Start it with ./dev.sh and reload."
+          ? "Can't reach the LuyenForge backend. Start it with ./dev.sh and reload."
           : `Request failed (${res.status})`;
     }
     throw new Error(detail);

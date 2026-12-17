@@ -19,7 +19,7 @@ export default function Nav() {
     <header className="sticky top-0 z-20 border-b border-zinc-800 bg-[#0b0b0f]/90 backdrop-blur">
       <nav className="mx-auto flex max-w-[1500px] items-center gap-1 px-5 h-12 overflow-x-auto">
         <Link href="/" className="mr-4 shrink-0 font-bold tracking-tight text-zinc-50">
-          <span className="text-violet-400">▲</span> Forge
+          <span className="text-violet-400">▲</span> LuyenForge
         </Link>
         {LINKS.map((l) => {
           const active = l.href === "/" ? path === "/" : path.startsWith(l.href);
