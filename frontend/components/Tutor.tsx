@@ -9,7 +9,17 @@ interface Msg {
   text: string;
 }
 
-export default function Tutor({ skillId, getWork }: { skillId: string; getWork?: () => string | undefined }) {
+export default function Tutor({
+  skillId,
+  getWork,
+  intro = "Stuck on the idea or your code? Ask here.",
+  refusalHelp,
+}: {
+  skillId: string;
+  getWork?: () => string | undefined;
+  intro?: string;
+  refusalHelp?: string;
+}) {
   const [open, setOpen] = useState(false);
   const [configured, setConfigured] = useState<boolean | null>(null);
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -91,7 +101,7 @@ export default function Tutor({ skillId, getWork }: { skillId: string; getWork?:
         )}
         {configured && messages.length === 0 && (
           <p className="text-zinc-500">
-            Stuck on the idea or your code? Ask here. The tutor nudges and asks questions; it won&apos;t hand you the
+            {intro} The tutor nudges and asks questions; it won&apos;t hand you the
             solution (that&apos;s what the hint ladder is for).
           </p>
         )}
@@ -108,6 +118,9 @@ export default function Tutor({ skillId, getWork }: { skillId: string; getWork?:
         ))}
         {busy && <div className="text-xs text-zinc-500">thinking…</div>}
         {error && <div className="text-xs text-red-300">{error}</div>}
+        {error && refusalHelp && /declin/i.test(error) && (
+          <p className="rounded-md border border-zinc-700 bg-zinc-800/50 p-2 text-xs text-zinc-300">{refusalHelp}</p>
+        )}
         <div ref={endRef} />
       </div>
 

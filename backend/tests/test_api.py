@@ -355,4 +355,26 @@ def test_learner_profile_is_optional(client, tmp_path):
     (tmp_path / "learner.md").write_text("Knows {maths}, new to the cloud.", encoding="utf-8")
     assert ai._learner() == "Knows {maths}, new to the cloud."
     # braces in the profile must survive prompt formatting
-    assert "{maths}" in ai.TUTOR_SYSTEM.format(learner=ai._learner(), title="t", body="b")
+    assert "{maths}" in ai.TUTOR_SYSTEM.format(learner=ai._learner(), title="t", body="b", lab="")
+
+
+def test_lab_tutor_sees_the_terminal(monkeypatch):
+    from forge import ai
+    from forge.content import load_content
+
+    sent = {}
+
+    def fake_run(*, system, messages, effort, schema=None):
+        sent["system"], sent["prompt"] = system, messages[-1]["content"]
+        return {"result": "Which port did the scan show?"}
+
+    monkeypatch.setattr(ai, "_run", fake_run)
+    lab = load_content().lessons["b0-linux-net"]
+    out = "x" * 30_000 + "\nhacker@attacker:~$ curl box:8080\ncurl: (7) Failed to connect"
+    assert ai.tutor_reply(lab, [], "why does this fail?", out) == "Which port did the scan show?"
+    assert lab.lab.objective[:40] in sent["system"] and "<lab_objective>" in sent["system"]
+    assert "<my_terminal>" in sent["prompt"] and "Failed to connect" in sent["prompt"], "keep the END of the output"
+
+    exercise = load_content().lessons["a0-gradients"]
+    ai.tutor_reply(exercise, [], "help", "x = 1")
+    assert "<lab_objective>" not in sent["system"] and "<my_current_work>" in sent["prompt"]

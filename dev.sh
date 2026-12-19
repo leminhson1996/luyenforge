@@ -5,6 +5,8 @@ cd "$(dirname "$0")"
 
 API_PORT="${FORGE_API_PORT:-8710}"
 WEB_PORT="${FORGE_WEB_PORT:-3710}"
+# the backend accepts changes and terminal connections only from the page it serves
+export FORGE_WEB_ORIGINS="${FORGE_WEB_ORIGINS:-http://127.0.0.1:$WEB_PORT,http://localhost:$WEB_PORT}"
 
 [ -d backend/.venv ] || (cd backend && uv sync)
 [ -d frontend/node_modules ] || (cd frontend && npm install)

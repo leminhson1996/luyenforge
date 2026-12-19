@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import Tutor from "@/components/Tutor";
 import { ErrorBox, Loading } from "@/components/ui";
 import { api, getConfig, post, type ConfigInfo, type SkillState } from "@/lib/api";
 import "@xterm/xterm/css/xterm.css";
@@ -39,6 +40,9 @@ interface FlagResult {
   skill: SkillState;
 }
 
+// the tutor sees this much of the terminal: the last screens of output
+const TERMINAL_LINES = 200;
+
 const btn = "rounded-md px-3 py-1.5 text-sm font-medium disabled:opacity-40";
 
 export default function LabPage() {
@@ -60,6 +64,7 @@ export default function LabPage() {
   const [flagResult, setFlagResult] = useState<FlagResult | null>(null);
   const [solved, setSolved] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const readTerminal = useRef<(() => string) | null>(null);
 
   // load lesson (for lab id, objective, hints), lab status and config
   useEffect(() => {
@@ -244,7 +249,7 @@ export default function LabPage() {
             )}
           </div>
         ) : running ? (
-          <LabTerminal labId={practice.id} wsBase={config.ws_base} />
+          <LabTerminal labId={practice.id} wsBase={config.ws_base} readerRef={readTerminal} />
         ) : (
           <div className="p-8 text-center text-sm text-zinc-500">
             Start the lab to open a terminal into the isolated network.
@@ -321,13 +326,28 @@ export default function LabPage() {
           </p>
         )}
       </div>
+
+      <Tutor
+        skillId={id}
+        getWork={() => (running ? readTerminal.current?.() || undefined : undefined)}
+        intro="Stuck in the lab? Ask about a concept (“what is setuid?”) or what your output means — while the lab runs, the tutor sees your recent terminal. For the exact next command, use the Hints below."
+        refusalHelp="That read as asking for the attack step, which Claude’s safety check blocks. Ask what something is or why it works instead — and the Hints below give the exact command for this step."
+      />
     </div>
   );
 }
 
 /* ---------- terminal ---------- */
 
-function LabTerminal({ labId, wsBase }: { labId: string; wsBase: string }) {
+function LabTerminal({
+  labId,
+  wsBase,
+  readerRef,
+}: {
+  labId: string;
+  wsBase: string;
+  readerRef: React.RefObject<(() => string) | null>;
+}) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [disconnected, setDisconnected] = useState(false);
   const [token, setToken] = useState(0);
@@ -365,6 +385,14 @@ function LabTerminal({ labId, wsBase }: { labId: string; wsBase: string }) {
       fit = new FitAddon();
       term.loadAddon(fit);
       term.open(container);
+      readerRef.current = () => {
+        const buf = term.buffer.active;
+        const lines: string[] = [];
+        for (let i = Math.max(0, buf.length - TERMINAL_LINES); i < buf.length; i++) {
+          lines.push(buf.getLine(i)?.translateToString(true) ?? "");
+        }
+        return lines.join("\n").trim();
+      };
       try {
         fit.fit();
       } catch {
@@ -422,6 +450,7 @@ function LabTerminal({ labId, wsBase }: { labId: string; wsBase: string }) {
 
     return () => {
       cancelled = true;
+      readerRef.current = null;
       if (onWindowResize) window.removeEventListener("resize", onWindowResize);
       if (ws) {
         ws.onclose = null;
@@ -429,7 +458,7 @@ function LabTerminal({ labId, wsBase }: { labId: string; wsBase: string }) {
       }
       if (term) term.dispose();
     };
-  }, [labId, wsBase, token]);
+  }, [labId, wsBase, token, readerRef]);
 
   return (
     <div className="relative">
