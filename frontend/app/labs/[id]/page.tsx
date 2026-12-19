@@ -330,8 +330,9 @@ export default function LabPage() {
       <Tutor
         skillId={id}
         getWork={() => (running ? readTerminal.current?.() || undefined : undefined)}
-        intro="Stuck in the lab? Ask about a concept (“what is setuid?”) or what your output means — while the lab runs, the tutor sees your recent terminal. For the exact next command, use the Hints below."
-        refusalHelp="That read as asking for the attack step, which Claude’s safety check blocks. Ask what something is or why it works instead — and the Hints below give the exact command for this step."
+        workToggle="Let the tutor read my terminal for this question"
+        intro="Stuck in the lab? Ask about a concept (“what is setuid?”) or why something works. By default the tutor doesn’t see your screen — tick the box below if you want it to read your recent terminal (handy for a failed command, but it can make Claude’s safety check decline attack-stage questions). For the exact next command, use the Hints below."
+        refusalHelp="Claude’s safety check blocked this. It’s more likely when your terminal is shared and shows an exploit — untick the box and ask about the concept (what something is or why it works). The Hints below give the exact command."
       />
     </div>
   );

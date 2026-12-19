@@ -14,11 +14,14 @@ export default function Tutor({
   getWork,
   intro = "Stuck on the idea or your code? Ask here.",
   refusalHelp,
+  workToggle,
 }: {
   skillId: string;
   getWork?: () => string | undefined;
   intro?: string;
   refusalHelp?: string;
+  // when set, getWork is only sent if the learner opts in with this labelled switch (off by default)
+  workToggle?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [configured, setConfigured] = useState<boolean | null>(null);
@@ -26,6 +29,7 @@ export default function Tutor({
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [shareWork, setShareWork] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -49,8 +53,10 @@ export default function Tutor({
     setError(null);
     setMessages((m) => [...m, { role: "user", text }]);
     setInput("");
+    // with a work toggle, only send getWork when the learner turned it on; otherwise always
+    const work = workToggle ? (shareWork ? getWork?.() : undefined) : getWork?.();
     try {
-      const r = await post<{ reply: string }>(`/tutor/${skillId}`, { message: text, work: getWork?.() });
+      const r = await post<{ reply: string }>(`/tutor/${skillId}`, { message: text, work });
       setMessages((m) => [...m, { role: "assistant", text: r.reply }]);
     } catch (e) {
       setError((e as Error).message);
@@ -126,6 +132,17 @@ export default function Tutor({
 
       {configured && (
         <div className="border-t border-zinc-800 p-2">
+          {workToggle && (
+            <label className="mb-1.5 flex items-center gap-2 text-xs text-zinc-400">
+              <input
+                type="checkbox"
+                checked={shareWork}
+                onChange={(e) => setShareWork(e.target.checked)}
+                className="accent-violet-500"
+              />
+              {workToggle}
+            </label>
+          )}
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
